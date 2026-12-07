@@ -25,8 +25,8 @@ const WEEKS = 53
 const LABEL_LEFT = 30
 const LABEL_TOP = 18
 
-/* Sekvenčný ramp (ordinal, validovaný na dark surface) — 0 matchov = grid. */
-const LEVELS = ['var(--grid)', '#20603a', '#279350', '#3cc161', '#7ce49a']
+/* Sequential river ramp — activity is not outcome, so no win/loss colour. */
+const LEVELS = ['var(--heat-0)', 'var(--heat-1)', 'var(--heat-2)', 'var(--heat-3)', 'var(--heat-4)']
 
 const dayKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

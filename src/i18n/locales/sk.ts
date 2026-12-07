@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Hlavná navigácia',
       profile: 'Môj profil',
       leaderboards: 'Leaderboards',
       updates: 'Updaty',
     },
     footer: {
+      navLabel: 'Päta stránky',
       disclaimer: 'Neoficiálny fanúšikovský nástroj, nespojený s Valve Corporation. Dáta cez {link}.',
       github: 'GitHub',
       updates: 'Updaty',

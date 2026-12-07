@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Ana gezinme',
       profile: 'Profilim',
       leaderboards: 'Leaderboards',
       updates: 'Güncellemeler',
     },
     footer: {
+      navLabel: 'Alt bilgi',
       disclaimer: "Resmi olmayan bir hayran aracıdır, Valve Corporation ile bağlantısı yoktur. Veriler {link} üzerinden.",
       github: 'GitHub',
       updates: 'Güncellemeler',

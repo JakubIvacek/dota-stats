@@ -39,8 +39,8 @@ const demoRankTiers = [63, 75, 80]
           <LineChart
             :labels="['6/8', '6/16', '6/21', '6/28', '7/3', '7/10']"
             :datasets="[
-              { label: 'GPM', data: [520, 560, 540, 610, 545, 590], color: cssVar('--gold') },
-              { label: 'XPM', data: [740, 830, 780, 880, 720, 830], color: cssVar('--accent') },
+              { label: 'GPM', data: [520, 560, 540, 610, 545, 590], color: cssVar('--series-1') },
+              { label: 'XPM', data: [740, 830, 780, 880, 720, 830], color: cssVar('--series-2') },
             ]"
             :height="120"
           />

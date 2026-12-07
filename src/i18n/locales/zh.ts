@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: '主导航',
       profile: '我的主页',
       leaderboards: 'Leaderboards',
       updates: '更新',
     },
     footer: {
+      navLabel: '页脚',
       disclaimer: '非官方粉丝制作工具,与 Valve Corporation 无关。数据来自 {link}。',
       github: 'GitHub',
       updates: '更新',

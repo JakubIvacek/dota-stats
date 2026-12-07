@@ -517,8 +517,8 @@ const itemPurchaseMarkers = computed(() => {
         v-if="advantage"
         :labels="advantage.labels"
         :datasets="[
-          { label: 'Gold', data: advantage.gold, color: cssVar('--gold') },
-          { label: 'XP', data: advantage.xp, color: cssVar('--accent') },
+          { label: 'Gold', data: advantage.gold, color: cssVar('--series-1') },
+          { label: 'XP', data: advantage.xp, color: cssVar('--series-2') },
         ]"
         :y-format="formatK"
         :height="360"
@@ -573,8 +573,8 @@ const itemPurchaseMarkers = computed(() => {
         v-if="playerTimeline"
         :labels="playerTimeline.labels"
         :datasets="[
-          { label: 'Gold', data: playerTimeline.gold, color: cssVar('--gold') },
-          { label: 'XP', data: playerTimeline.xp, color: cssVar('--accent') },
+          { label: 'Gold', data: playerTimeline.gold, color: cssVar('--series-1') },
+          { label: 'XP', data: playerTimeline.xp, color: cssVar('--series-2') },
         ]"
         :y-format="formatK"
         :height="300"
