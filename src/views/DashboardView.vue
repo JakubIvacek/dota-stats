@@ -234,8 +234,8 @@ async function refreshFromOpenDota() {
       <LineChart
         :labels="farmTrend.labels"
         :datasets="[
-          { label: 'GPM', data: farmTrend.values, color: cssVar('--gold') },
-          { label: 'XPM', data: farmTrend.xp, color: cssVar('--accent') },
+          { label: 'GPM', data: farmTrend.values, color: cssVar('--series-1') },
+          { label: 'XPM', data: farmTrend.xp, color: cssVar('--series-2') },
         ]"
         :y-format="(v) => v.toFixed(0)"
         :height="220"

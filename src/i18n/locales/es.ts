@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Navegación principal',
       profile: 'Mi perfil',
       leaderboards: 'Leaderboards',
       updates: 'Novedades',
     },
     footer: {
+      navLabel: 'Pie de página',
       disclaimer: 'Herramienta de fans no oficial, sin relación con Valve Corporation. Datos vía {link}.',
       github: 'GitHub',
       updates: 'Novedades',

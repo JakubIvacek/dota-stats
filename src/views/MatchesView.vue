@@ -429,17 +429,9 @@ async function refreshFromOpenDota() {
   transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 }
 
-.match-card.win {
-  border-color: var(--win-soft);
-  border-left-color: var(--radiant-strong);
-  background: var(--radiant-wash);
-}
-
-.match-card.loss {
-  border-color: var(--loss-soft);
-  border-left-color: var(--dire-strong);
-  background: var(--dire-wash);
-}
+/* Outcome, not faction: light edge = win, violet edge = loss (+ the W/L badge). */
+.match-card.win { border-left-color: var(--win-fill); }
+.match-card.loss { border-left-color: var(--loss-fill); }
 
 .match-card:hover,
 .match-card:active {
@@ -448,18 +440,9 @@ async function refreshFromOpenDota() {
 }
 
 .match-card.win:hover,
-.match-card.win:active {
-  border-color: var(--win-soft);
-  border-left-color: var(--radiant-strong);
-  background: var(--radiant-wash), var(--surface-2);
-}
-
+.match-card.win:active { border-left-color: var(--win-fill); }
 .match-card.loss:hover,
-.match-card.loss:active {
-  border-color: var(--loss-soft);
-  border-left-color: var(--dire-strong);
-  background: var(--dire-wash), var(--surface-2);
-}
+.match-card.loss:active { border-left-color: var(--loss-fill); }
 
 .match-card-top {
   display: flex;

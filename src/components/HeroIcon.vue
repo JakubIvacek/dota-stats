@@ -16,7 +16,7 @@ const { t } = useI18n()
 
 <template>
   <span class="hero">
-    <img v-if="hero" :src="heroImageUrl(hero)" :alt="hero.localized_name" class="portrait" />
+    <img v-if="hero" :src="heroImageUrl(hero)" :alt="hero.localized_name" class="portrait hero-chip" width="56" height="32" />
     <span v-if="showName">{{ hero?.localized_name ?? t('common.unknown') }}</span>
   </span>
 </template>
@@ -25,15 +25,12 @@ const { t } = useI18n()
 .hero {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 10px;
   white-space: nowrap;
+  font-weight: var(--weight-semibold);
 }
 
 .portrait {
-  width: 42px;
-  height: 24px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
   display: block;
 }
 </style>

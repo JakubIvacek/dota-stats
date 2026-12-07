@@ -1,11 +1,13 @@
 const en = {
   app: {
     nav: {
+      label: 'Main',
       profile: 'My profile',
       leaderboards: 'Leaderboards',
       updates: 'Updates',
     },
     footer: {
+      navLabel: 'Footer',
       disclaimer: 'Unofficial fan tool, not affiliated with Valve Corporation. Data via {link}.',
       github: 'GitHub',
       updates: 'Updates',

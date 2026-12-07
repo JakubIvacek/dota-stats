@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Pangunahing nabigasyon',
       profile: 'Aking Profile',
       leaderboards: 'Leaderboards',
       updates: 'Mga Update',
     },
     footer: {
+      navLabel: 'Footer',
       disclaimer: 'Hindi opisyal na fan tool, walang kinalaman sa Valve Corporation. Data mula sa {link}.',
       github: 'GitHub',
       updates: 'Mga Update',

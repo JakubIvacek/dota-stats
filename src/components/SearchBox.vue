@@ -54,51 +54,51 @@ async function submit() {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 3px 3px 3px 0.15rem;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  padding: 2px;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
+/* The ring sits on the whole field, not inside it on the bare input. */
 .search:focus-within {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-glow-accent);
+  border-color: var(--river-strong);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: var(--focus-halo);
 }
 
 .icon {
   flex-shrink: 0;
-  width: 15px;
-  height: 15px;
-  margin-left: 0.55rem;
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
   color: var(--muted);
   pointer-events: none;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.search:focus-within .icon {
-  color: var(--accent);
 }
 
 input {
   background: transparent;
   border: none;
   color: var(--ink);
-  padding: 0.4rem 0.5rem;
+  min-height: 40px;
+  padding: 0 8px;
   font: inherit;
-  width: 180px;
+  width: 200px;
   min-width: 0;
   flex: 1;
 }
 
 input::placeholder {
-  color: var(--muted);
+  color: var(--faint);
 }
 
-input:focus {
-  outline: none;
+input:focus,
+input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 button {
@@ -106,23 +106,22 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--accent);
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--river);
   border: none;
-  border-radius: var(--radius-pill);
-  color: #fff;
-  font: inherit;
-  font-weight: var(--weight-semibold);
-  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  color: var(--river-ink);
+  font: 800 var(--text-base) var(--font-body);
   cursor: pointer;
 }
 
 button:hover {
-  filter: brightness(1.1);
+  background: #9fe2f1;
 }
 
 button:disabled {
   cursor: default;
-  filter: none;
   opacity: 0.85;
 }
 
@@ -138,8 +137,8 @@ button:disabled {
 .spinner {
   width: 0.95em;
   height: 0.95em;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
+  border: 2px solid rgba(8, 25, 30, 0.3);
+  border-top-color: var(--river-ink);
   border-radius: 50%;
   animation: search-spin 0.7s linear infinite;
 }
