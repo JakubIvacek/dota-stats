@@ -31,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · PLAYER STATS',
     heading: 'Maghanap ng kahit sinong Dota 2 player',
     tagline: 'Tingnan ang mga huling match, performance ng hero, winrate, at pag-angat ng rank.',
-    viewUpdates: 'Tingnan ang pinakabagong Dota 2 updates.',
+    viewUpdates: 'Tingnan ang pinakabagong Dota 2 updates',
     suggestedPlayers: 'Mga manlalarong pwedeng tignan',
     suggestedPlayersDesc: 'Bago dito? Tignan ang profile ng ilang pro players para makita kung ano ang kaya ipakita ng app.',
     favorites: 'Mga Paborito',
@@ -119,7 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Hindi na-load ang match: {error}',
     victory: 'Victory',
-    defeat: 'Talo',
+    defeat: 'Defeat',
+    scoreboardAria: 'Scoreboard',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -139,7 +140,11 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← I-scroll para makita ang buong timeline →',
   },
+  legal: {
+    navLabel: 'Legal',
+  },
   notFound: {
+    loadError: 'Hindi ma-load ang pahinang ito',
     title: 'Hindi nahanap ang pahina',
     text: 'Walang ganitong pahina. Maghanap ng player o bumalik sa simula.',
     home: 'Bumalik sa home',
@@ -184,6 +189,7 @@ export default {
     readMore: 'Basahin sa Steam',
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Huling laban',
     resultsFor: 'Mga resulta para sa "{query}"',
     errorLoad: 'Nabigo ang search: {error}',

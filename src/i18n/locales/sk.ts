@@ -31,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · ŠTATISTIKY HRÁČOV',
     heading: 'Vyhľadaj ľubovoľného hráča Dota 2',
     tagline: 'Pozri si nedávne matche, výkon podľa hrdinov, winrate a postup v ranku.',
-    viewUpdates: 'Pozri si najnovšie aktualizácie Dota 2.',
+    viewUpdates: 'Pozri si najnovšie aktualizácie Dota 2',
     suggestedPlayers: 'Hráči na preskúmanie',
     suggestedPlayersDesc: 'Si tu prvýkrát? Pozri si profily pár profesionálnych hráčov a zisti, čo appka vie ukázať.',
     favorites: 'Obľúbení',
@@ -119,7 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Nepodarilo sa načítať match: {error}',
     victory: 'Victory',
-    defeat: 'Prehra',
+    defeat: 'Defeat',
+    scoreboardAria: 'Tabuľka hráčov',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -139,7 +140,11 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Posuň pre celú časovú os →',
   },
+  legal: {
+    navLabel: 'Právne informácie',
+  },
   notFound: {
+    loadError: 'Stránku sa nepodarilo načítať',
     title: 'Stránka neexistuje',
     text: 'Táto stránka neexistuje. Vyhľadaj hráča alebo sa vráť na úvod.',
     home: 'Späť na úvod',
@@ -184,6 +189,7 @@ export default {
     readMore: 'Čítať na Steame',
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Posledný zápas',
     resultsFor: 'Výsledky pre „{query}"',
     errorLoad: 'Search zlyhal: {error}',

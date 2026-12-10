@@ -215,7 +215,7 @@ async function refreshFromOpenDota() {
             <caption class="sr-only">{{ t('dashboard.winrateByMode') }}</caption>
             <thead>
               <tr>
-                <th scope="col">Mode</th>
+                <th scope="col">{{ t('matches.colMode') }}</th>
                 <th scope="col" class="num" aria-sort="descending">{{ t('heroes.colGames') }}</th>
                 <th scope="col">{{ t('heroes.colWinrate') }}</th>
               </tr>

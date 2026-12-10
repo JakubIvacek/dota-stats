@@ -142,7 +142,6 @@ const arrow = (key: SortKey) => (sortKey.value === key ? (sortDesc.value ? ' ▾
 
 <style scoped>
 th.sortable {
-  cursor: pointer;
   user-select: none;
   transition: color var(--duration-fast) var(--ease-out);
 }

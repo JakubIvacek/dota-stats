@@ -31,7 +31,7 @@ const { data: results, loading, error } = useAsync(() =>
         <thead>
           <tr>
             <th scope="col">{{ t('leaderboard.colPlayer') }}</th>
-            <th scope="col" class="num id-col">Dota ID</th>
+            <th scope="col" class="num id-col">{{ t('search.colId') }}</th>
             <th scope="col">{{ t('search.colLastMatch') }}</th>
           </tr>
         </thead>

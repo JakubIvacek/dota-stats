@@ -24,18 +24,26 @@ export function useAsync<T>(loader: () => Promise<T>) {
   const data = ref<T | null>(null) as Ref<T | null>
   const loading = ref(true)
   const error = ref<string | null>(null)
+  // Each run gets a sequence number; a slower, older run never overwrites a
+  // newer one (e.g. /player/A → /player/B while A is still loading).
+  let seq = 0
 
   watchEffect(async () => {
+    const run = ++seq
     loading.value = true
     error.value = null
+    // Drop the previous result so a reused component never shows the old
+    // entity's data under the new one, even if the new load fails.
+    data.value = null
     rawPendingCount++
     pendingCount.value = rawPendingCount
     try {
-      data.value = await loader()
+      const result = await loader()
+      if (run === seq) data.value = result
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      if (run === seq) error.value = e instanceof Error ? e.message : String(e)
     } finally {
-      loading.value = false
+      if (run === seq) loading.value = false
       rawPendingCount--
       pendingCount.value = rawPendingCount
     }

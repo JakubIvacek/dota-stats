@@ -118,6 +118,7 @@ const en = {
     errorLoad: 'Failed to load match: {error}',
     victory: 'Victory',
     defeat: 'Defeat',
+    scoreboardAria: 'Scoreboard',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,7 +138,11 @@ const en = {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Scroll to see the full timeline →',
   },
+  legal: {
+    navLabel: 'Legal',
+  },
   notFound: {
+    loadError: 'Couldn\'t load this page',
     title: 'Page not found',
     text: 'This page doesn\'t exist. Search for a player or go back to the start.',
     home: 'Back to home',
@@ -182,6 +187,7 @@ const en = {
     readMore: 'Read on Steam',
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Last match',
     resultsFor: 'Results for "{query}"',
     errorLoad: 'Search failed: {error}',

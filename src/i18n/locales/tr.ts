@@ -31,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · OYUNCU İSTATİSTİKLERİ',
     heading: 'Herhangi bir Dota 2 oyuncusunu ara',
     tagline: 'Son maçları, hero performansını, winrate ve rank ilerlemesini gör.',
-    viewUpdates: 'En son Dota 2 güncellemelerini incele.',
+    viewUpdates: 'En son Dota 2 güncellemelerini incele',
     suggestedPlayers: 'Keşfedilecek oyuncular',
     suggestedPlayersDesc: 'Burada yenisin? Uygulamanın neler gösterebileceğini görmek için birkaç pro oyuncu profiline göz at.',
     favorites: 'Favoriler',
@@ -119,7 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Maç yüklenemedi: {error}',
     victory: 'Victory',
-    defeat: 'Mağlubiyet',
+    defeat: 'Defeat',
+    scoreboardAria: 'Skor tablosu',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -139,7 +140,11 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Tüm zaman çizelgesini görmek için kaydırın →',
   },
+  legal: {
+    navLabel: 'Yasal',
+  },
   notFound: {
+    loadError: 'Sayfa yüklenemedi',
     title: 'Sayfa bulunamadı',
     text: 'Bu sayfa yok. Bir oyuncu ara veya ana sayfaya dön.',
     home: 'Ana sayfaya dön',
@@ -184,6 +189,7 @@ export default {
     readMore: "Steam'de oku",
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Son maç',
     resultsFor: '"{query}" için sonuçlar',
     errorLoad: 'Arama başarısız oldu: {error}',
