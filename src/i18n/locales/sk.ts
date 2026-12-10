@@ -92,6 +92,8 @@ export default {
     winrateByMode: 'Winrate podľa módu (all time)',
   },
   matches: {
+    srWin: 'Výhra',
+    srLoss: 'Prehra',
     filterHero: 'Hero',
     filterHeroAll: 'Všetci',
     filterMode: 'Mode',
@@ -137,6 +139,9 @@ export default {
     chartScrollHint: '← Posuň pre celú časovú os →',
   },
   player: {
+    sectionsNav: 'Sekcie hráča',
+    tallyAria: 'Celková bilancia: {wins} výhier, {losses} prehier',
+    vsFifty: 'oproti 50 %',
     errorLoad: 'Nepodarilo sa načítať hráča: {error}',
     addFavorite: 'Pridať do obľúbených',
     removeFavorite: 'Odobrať z obľúbených',

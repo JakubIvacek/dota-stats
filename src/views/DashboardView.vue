@@ -159,13 +159,6 @@ async function refreshFromOpenDota() {
 
     <section class="stats">
       <StatCard
-        :label="t('dashboard.statWinrateAllTime')"
-        :value="`${winratePct(data.wl.win, data.wl.win + data.wl.lose)} %`"
-        :sub="`${data.wl.win + data.wl.lose} ${t('dashboard.gamesSuffix')} · ${data.wl.win} W – ${data.wl.lose} L`"
-        :tone="data.wl.win >= data.wl.lose ? 'win' : 'loss'"
-        size="lg"
-      />
-      <StatCard
         v-if="lastMatchStats"
         :label="t('dashboard.statLastMatch')"
         :value="formatDuration(lastMatchStats.duration)"
@@ -178,6 +171,7 @@ async function refreshFromOpenDota() {
         :value="`${recentWinrate} %`"
         :sub="`${data.recentMatches.length} ${t('dashboard.matchesSuffix')}\n${recentWinLoss.wins} W / ${recentWinLoss.losses} L`"
         :tone="recentWinrate === '—' ? 'default' : Number(recentWinrate) >= 50 ? 'win' : 'loss'"
+        show-badge
       />
       <StatCard
         v-if="avgMatchStats"
@@ -187,81 +181,85 @@ async function refreshFromOpenDota() {
       />
     </section>
 
-    <section class="chart-grid">
-      <div class="card">
-        <h2>{{ t('dashboard.topHeroes') }}</h2>
-        <div class="table-scroll">
+    <div class="two">
+      <section class="card" aria-labelledby="top-heroes-h">
+        <h2 id="top-heroes-h">{{ t('dashboard.topHeroes') }}</h2>
+        <div class="table-scroll" tabindex="0" role="region" :aria-label="t('dashboard.topHeroes')">
           <table class="data">
+            <caption class="sr-only">{{ t('dashboard.topHeroes') }}</caption>
             <thead>
               <tr>
-                <th>Hero</th>
-                <th class="num">Games</th>
-                <th class="num">Winrate</th>
+                <th scope="col">{{ t('heroes.colHero') }}</th>
+                <th scope="col" class="num" aria-sort="descending">{{ t('heroes.colGames') }}</th>
+                <th scope="col">{{ t('heroes.colWinrate') }}</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="h in topHeroes" :key="h.hero_id">
-                <td><HeroIcon :hero="h.hero" /></td>
+                <th scope="row"><HeroIcon :hero="h.hero" /></th>
                 <td class="num">{{ h.games }}</td>
-                <td class="num">{{ winratePct(h.win, h.games) }} %</td>
+                <td><WinrateBar :win="h.win" :games="h.games" /></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="muted more">
+        <p class="more">
           <RouterLink :to="`/player/${route.params.accountId}/heroes`">{{ t('dashboard.allHeroes') }}</RouterLink>
         </p>
-      </div>
+      </section>
 
-      <div class="card">
+      <section class="card" aria-labelledby="modes-h">
+        <h2 id="modes-h">{{ t('dashboard.winrateByMode') }}</h2>
+        <div class="table-scroll" tabindex="0" role="region" :aria-label="t('dashboard.winrateByMode')">
+          <table class="data">
+            <caption class="sr-only">{{ t('dashboard.winrateByMode') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mode</th>
+                <th scope="col" class="num" aria-sort="descending">{{ t('heroes.colGames') }}</th>
+                <th scope="col">{{ t('heroes.colWinrate') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="m in modeStats" :key="m.mode">
+                <th scope="row">{{ gameModeName(m.mode) }}</th>
+                <td class="num">{{ m.games }}</td>
+                <td><WinrateBar :win="m.win" :games="m.games" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="two">
+      <section class="card">
         <h2>{{ t('dashboard.kdaTrend', { window: kdaTrend.window }) }}</h2>
         <LineChart
           :labels="kdaTrend.labels"
           :datasets="[{ label: 'KDA', data: kdaTrend.values, color: cssVar('--kda') }]"
           :y-format="(v) => v.toFixed(1)"
-          :height="392"
+          :height="220"
         />
-      </div>
-    </section>
+      </section>
+
+      <section class="card">
+        <h2>{{ t('dashboard.farmTrend', { window: farmTrend.window }) }}</h2>
+        <LineChart
+          :labels="farmTrend.labels"
+          :datasets="[
+            { label: 'GPM', data: farmTrend.values, color: cssVar('--series-1') },
+            { label: 'XPM', data: farmTrend.xp, color: cssVar('--series-2') },
+          ]"
+          :y-format="(v) => v.toFixed(0)"
+          :height="220"
+        />
+      </section>
+    </div>
 
     <section class="card">
       <h2>{{ t('dashboard.activityTitle') }}</h2>
       <ActivityHeatmap :matches="activityMatches" />
-    </section>
-
-    <section class="card">
-      <h2>{{ t('dashboard.farmTrend', { window: farmTrend.window }) }}</h2>
-      <LineChart
-        :labels="farmTrend.labels"
-        :datasets="[
-          { label: 'GPM', data: farmTrend.values, color: cssVar('--series-1') },
-          { label: 'XPM', data: farmTrend.xp, color: cssVar('--series-2') },
-        ]"
-        :y-format="(v) => v.toFixed(0)"
-        :height="220"
-      />
-    </section>
-
-    <section class="card">
-      <h2>{{ t('dashboard.winrateByMode') }}</h2>
-      <div class="table-scroll">
-        <table class="data">
-          <thead>
-            <tr>
-              <th>Mode</th>
-              <th class="num">Games</th>
-              <th class="num">Winrate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="m in modeStats" :key="m.mode">
-              <td>{{ gameModeName(m.mode) }}</td>
-              <td class="num">{{ m.games }}</td>
-              <td><WinrateBar :win="m.win" :games="m.games" /></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
   </template>
 </template>
@@ -276,13 +274,13 @@ async function refreshFromOpenDota() {
 }
 
 .refresh-btn {
-  background: var(--accent);
+  min-height: 44px;
+  background: var(--river);
   border: none;
   border-radius: var(--radius-md);
-  color: #fff;
-  font: inherit;
-  font-weight: var(--weight-semibold);
-  padding: 0.45rem 1rem;
+  color: var(--river-ink);
+  font: 800 var(--text-base) var(--font-body);
+  padding: 0 18px;
   cursor: pointer;
   transition: opacity var(--duration-fast) var(--ease-out);
 }
@@ -298,35 +296,32 @@ async function refreshFromOpenDota() {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-/* Featured stat gets double width — bento, not four identical boxes. */
-.stats > :first-child {
-  grid-column: span 2;
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  margin-bottom: var(--space-4);
 }
 
-@media (max-width: 720px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .stats > :first-child {
-    grid-column: span 1;
+@media (max-width: 900px) {
+  .stats,
+  .two {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 section.card {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
-.chart-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
+.two > section.card {
+  margin-bottom: 0;
 }
 
 .more {

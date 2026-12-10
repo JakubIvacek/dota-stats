@@ -92,6 +92,8 @@ export default {
     winrateByMode: '各模式胜率(all time)',
   },
   matches: {
+    srWin: '胜',
+    srLoss: '负',
     filterHero: 'Hero',
     filterHeroAll: '全部',
     filterMode: 'Mode',
@@ -135,6 +137,9 @@ export default {
     chartScrollHint: '← 滑动查看完整时间线 →',
   },
   player: {
+    sectionsNav: '玩家栏目',
+    tallyAria: '总战绩：{wins} 胜，{losses} 负',
+    vsFifty: '对比 50 %',
     errorLoad: '玩家加载失败:{error}',
     addFavorite: '添加到收藏',
     removeFavorite: '从收藏中移除',

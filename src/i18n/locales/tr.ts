@@ -92,6 +92,8 @@ export default {
     winrateByMode: 'Moda göre winrate (all time)',
   },
   matches: {
+    srWin: 'Galibiyet',
+    srLoss: 'Mağlubiyet',
     filterHero: 'Hero',
     filterHeroAll: 'Tümü',
     filterMode: 'Mode',
@@ -137,6 +139,9 @@ export default {
     chartScrollHint: '← Tüm zaman çizelgesini görmek için kaydırın →',
   },
   player: {
+    sectionsNav: 'Oyuncu bölümleri',
+    tallyAria: 'Tüm zamanlar: {wins} galibiyet, {losses} mağlubiyet',
+    vsFifty: '50 %\'ye göre',
     errorLoad: 'Oyuncu yüklenemedi: {error}',
     addFavorite: 'Favorilere ekle',
     removeFavorite: 'Favorilerden çıkar',

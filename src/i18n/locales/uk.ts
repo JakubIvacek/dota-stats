@@ -92,6 +92,8 @@ export default {
     winrateByMode: 'Winrate за режимами (all time)',
   },
   matches: {
+    srWin: 'Перемога',
+    srLoss: 'Поразка',
     filterHero: 'Hero',
     filterHeroAll: 'Усі',
     filterMode: 'Mode',
@@ -137,6 +139,9 @@ export default {
     chartScrollHint: '← Прокрутіть, щоб побачити весь графік →',
   },
   player: {
+    sectionsNav: 'Розділи гравця',
+    tallyAria: 'Підсумок за весь час: {wins} перемог, {losses} поразок',
+    vsFifty: 'до 50 %',
     errorLoad: 'Не вдалося завантажити гравця: {error}',
     addFavorite: 'Додати до улюблених',
     removeFavorite: 'Прибрати з улюблених',
