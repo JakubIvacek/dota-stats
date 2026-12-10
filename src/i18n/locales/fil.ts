@@ -184,6 +184,7 @@ export default {
     readMore: 'Basahin sa Steam',
   },
   search: {
+    colLastMatch: 'Huling laban',
     resultsFor: 'Mga resulta para sa "{query}"',
     errorLoad: 'Nabigo ang search: {error}',
     noResults: 'Walang nahanap na player.',

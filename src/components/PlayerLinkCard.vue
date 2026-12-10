@@ -12,7 +12,7 @@ defineProps<{
 
 <template>
   <RouterLink :to="`/player/${accountId}`" class="card card--interactive player-link">
-    <img :src="avatarfull" :alt="personaname" />
+    <img :src="avatarfull" alt="" width="56" height="32" />
     <div class="player-info">
       <div class="player-name">
         <RankBadge v-if="rankTier" :rank-tier="rankTier" />
@@ -28,8 +28,9 @@ defineProps<{
 .player-link {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.6rem 0.8rem;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
   color: var(--ink);
   text-align: left;
 }
@@ -57,14 +58,17 @@ defineProps<{
   }
 }
 
+/* Slanted portrait slot, same diagonal as the river and hero chips. */
 .player-link img {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
+  flex: none;
+  width: 56px;
+  height: 32px;
+  object-fit: cover;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
 }
 
 .player-name {
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -72,6 +76,6 @@ defineProps<{
 }
 
 .small {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 </style>

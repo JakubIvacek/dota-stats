@@ -184,6 +184,7 @@ export default {
     readMore: 'Auf Steam lesen',
   },
   search: {
+    colLastMatch: 'Letztes Match',
     resultsFor: 'Ergebnisse für „{query}"',
     errorLoad: 'Suche fehlgeschlagen: {error}',
     noResults: 'Kein Spieler gefunden.',

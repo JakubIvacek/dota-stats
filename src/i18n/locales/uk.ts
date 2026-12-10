@@ -184,6 +184,7 @@ export default {
     readMore: 'Читати в Steam',
   },
   search: {
+    colLastMatch: 'Останній матч',
     resultsFor: 'Результати для «{query}»',
     errorLoad: 'Пошук не вдався: {error}',
     noResults: 'Гравця не знайдено.',

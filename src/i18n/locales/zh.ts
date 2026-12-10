@@ -181,6 +181,7 @@ export default {
     readMore: '在 Steam 上阅读',
   },
   search: {
+    colLastMatch: '最近比赛',
     resultsFor: '“{query}” 的搜索结果',
     errorLoad: '搜索失败:{error}',
     noResults: '未找到玩家。',

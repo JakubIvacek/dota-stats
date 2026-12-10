@@ -22,7 +22,9 @@ const { data, loading, error } = useSteamNews()
 
     <ul v-else class="list">
       <li v-for="item in data" :key="item.gid" class="card entry">
-        <a :href="item.url" target="_blank" rel="noopener" class="entry-title">{{ item.title }}</a>
+        <h2 class="entry-heading">
+          <a :href="item.url" target="_blank" rel="noopener" class="entry-title">{{ item.title }}</a>
+        </h2>
         <div class="muted entry-date">{{ formatDate(item.date, intlLocale) }}</div>
         <p class="entry-excerpt">{{ newsExcerpt(item.contents) }}</p>
         <a :href="item.url" target="_blank" rel="noopener" class="entry-link">{{ t('updates.readMore') }} →</a>
@@ -34,7 +36,7 @@ const { data, loading, error } = useSteamNews()
 <style scoped>
 .updates {
   max-width: 760px;
-  margin: 0 auto;
+  margin: var(--space-4) auto 0;
 }
 
 .lede {
@@ -57,7 +59,14 @@ const { data, loading, error } = useSteamNews()
 }
 
 .entry {
-  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entry-heading {
+  margin: 0;
+  font: 800 var(--text-md)/1.35 var(--font-body);
 }
 
 .entry-title {
@@ -80,10 +89,11 @@ const { data, loading, error } = useSteamNews()
 }
 
 .entry-link {
-  display: inline-block;
-  margin-top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   color: var(--accent);
 }
 

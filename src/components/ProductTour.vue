@@ -118,7 +118,7 @@ const demoRankTiers = [63, 75, 80]
 .showcase {
   margin-top: var(--space-10);
   width: 100%;
-  max-width: 980px;
+  max-width: none;
   text-align: left;
 }
 
