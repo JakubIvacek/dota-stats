@@ -15,7 +15,7 @@ const accountId = computed(() => String(route.params.accountId))
 
 const { data: player, loading, error } = useAsync(() => getPlayer(accountId.value))
 // All-time W/L for the river spine. Same cached endpoint the Overview uses.
-const { data: wl } = useAsync(() => getWinLoss(accountId.value))
+const { data: wl, error: wlError } = useAsync(() => getWinLoss(accountId.value))
 
 const spine = computed(() => {
   const win = wl.value?.win ?? 0
@@ -43,7 +43,10 @@ const { isFavorite, toggle } = useFavorites()
       </div>
     </div>
   </section>
-  <div v-else-if="error" class="error-box">{{ t('player.errorLoad', { error }) }}</div>
+  <template v-else-if="error">
+    <h1>{{ t('notFound.loadError') }}</h1>
+    <div class="error-box">{{ t('player.errorLoad', { error }) }}</div>
+  </template>
 
   <template v-else-if="player">
     <section class="band" aria-labelledby="player-name">
@@ -100,6 +103,10 @@ const { isFavorite, toggle } = useFavorites()
         </div>
 
         <!-- River spine: winrate, delta vs 50 %, W/L and the tally in one box. -->
+        <div v-if="!spine && wlError" class="spine">
+          <p class="spine-label">{{ t('dashboard.statWinrateAllTime') }}</p>
+          <span class="spine-value">— %</span>
+        </div>
         <div v-if="spine" class="spine">
           <p class="spine-label">{{ t('dashboard.statWinrateAllTime') }}</p>
           <div class="spine-head">
@@ -338,6 +345,14 @@ const { isFavorite, toggle } = useFavorites()
 
 @media (max-width: 900px) {
   .band-inner { grid-template-columns: minmax(0, 1fr); }
+  /* Stacked band: the stretched diagonal would cross the tabs and the spine,
+     so on narrow screens the river becomes a three-strand edge instead. */
+  .river,
+  .ghost { display: none; }
+  .band {
+    border-bottom: 0;
+    box-shadow: inset 0 -2px 0 var(--loss-fill), inset 0 -5px 0 var(--river), inset 0 -7px 0 var(--win-fill);
+  }
 }
 
 @media (max-width: 760px) {

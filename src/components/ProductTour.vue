@@ -82,12 +82,12 @@ const demoRankTiers = [63, 75, 80]
           <li class="match-row">
             <span class="team-chip radiant" aria-hidden="true" />
             <span class="match-label">{{ t('home.features.matches.radiantWin') }}</span>
-            <span class="badge win">W</span>
+            <span class="badge loss">▼ L</span>
           </li>
           <li class="match-row">
             <span class="team-chip dire" aria-hidden="true" />
             <span class="match-label">{{ t('home.features.matches.direWin') }}</span>
-            <span class="badge loss">L</span>
+            <span class="badge win">▲ W</span>
           </li>
         </ul>
       </div>

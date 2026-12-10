@@ -239,7 +239,9 @@ async function refreshFromOpenDota() {
         @click="openMatch(m.match_id)"
       >
         <div class="match-card-top">
-          <HeroIcon :hero="m.hero" />
+          <RouterLink :to="`/matches/${m.match_id}`" class="row-link" @click.stop>
+            <HeroIcon :hero="m.hero" />
+          </RouterLink>
           <span class="badge" :class="m.won ? 'win' : 'loss'">
             <span aria-hidden="true">{{ m.won ? '▲ W' : '▼ L' }}</span>
             <span class="sr-only">{{ m.won ? t('matches.srWin') : t('matches.srLoss') }}</span>

@@ -5,7 +5,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <nav class="legal-tabs" :aria-label="t('app.footer.navLabel')">
+  <nav class="legal-tabs" :aria-label="t('legal.navLabel')">
     <RouterLink to="/terms" active-class="active">{{ t('app.footer.terms') }}</RouterLink>
     <RouterLink to="/privacy" active-class="active">{{ t('app.footer.privacy') }}</RouterLink>
   </nav>

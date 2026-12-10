@@ -364,7 +364,10 @@ const itemPurchaseMarkers = computed(() => {
     <Skeleton variant="block" height="280px" class="card" />
     <Skeleton variant="block" height="280px" class="card" />
   </section>
-  <div v-else-if="error" class="error-box">{{ t('matchDetail.errorLoad', { error }) }}</div>
+  <template v-else-if="error">
+    <h1>{{ t('notFound.loadError') }}</h1>
+    <div class="error-box">{{ t('matchDetail.errorLoad', { error }) }}</div>
+  </template>
 
   <template v-else-if="data">
     <Breadcrumb :items="breadcrumbItems" show-back-arrow class="page-breadcrumb" />
@@ -408,7 +411,7 @@ const itemPurchaseMarkers = computed(() => {
           <span aria-hidden="true">▶</span>
         </template>
       </h2>
-      <div class="table-scroll desktop-table" tabindex="0" role="region" :aria-label="`${team.name} scoreboard`">
+      <div class="table-scroll desktop-table" tabindex="0" role="region" :aria-label="`${team.name} · ${t('matchDetail.scoreboardAria')}`">
         <table class="data">
           <caption class="sr-only">{{ team.name }}, {{ team.won ? t('matchDetail.victory') : t('matchDetail.defeat') }}</caption>
           <thead>
@@ -534,8 +537,8 @@ const itemPurchaseMarkers = computed(() => {
         :team-split="{
           topLabel: 'Radiant',
           bottomLabel: 'Dire',
-          topWash: 'rgba(38, 176, 76, 0.07)',
-          bottomWash: 'rgba(224, 82, 79, 0.07)',
+          topWash: 'rgba(61, 220, 151, 0.07)',
+          bottomWash: 'rgba(255, 122, 61, 0.07)',
           topLabelColor: cssVar('--radiant-strong'),
           bottomLabelColor: cssVar('--dire-strong'),
         }"

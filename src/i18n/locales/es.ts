@@ -31,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · ESTADÍSTICAS DE JUGADORES',
     heading: 'Buscá cualquier jugador de Dota 2',
     tagline: 'Mirá partidas recientes, rendimiento por héroe, winrate y progreso de rango.',
-    viewUpdates: 'Mirá las últimas actualizaciones de Dota 2.',
+    viewUpdates: 'Mirá las últimas actualizaciones de Dota 2',
     suggestedPlayers: 'Jugadores para explorar',
     suggestedPlayersDesc: '¿Nuevo por acá? Mirá algunos perfiles de jugadores pro para ver qué puede mostrar la app.',
     favorites: 'Favoritos',
@@ -119,7 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'No se pudo cargar la partida: {error}',
     victory: 'Victory',
-    defeat: 'Derrota',
+    defeat: 'Defeat',
+    scoreboardAria: 'Marcador',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -139,7 +140,11 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Desliza para ver la línea de tiempo completa →',
   },
+  legal: {
+    navLabel: 'Legal',
+  },
   notFound: {
+    loadError: 'No se pudo cargar la página',
     title: 'Página no encontrada',
     text: 'Esta página no existe. Busca un jugador o vuelve al inicio.',
     home: 'Volver al inicio',
@@ -184,6 +189,7 @@ export default {
     readMore: 'Leer en Steam',
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Última partida',
     resultsFor: 'Resultados para "{query}"',
     errorLoad: 'La búsqueda falló: {error}',

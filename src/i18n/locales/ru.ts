@@ -31,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · СТАТИСТИКА ИГРОКОВ',
     heading: 'Найди любого игрока Dota 2',
     tagline: 'Смотри недавние матчи, статистику по героям, винрейт и рост ранга.',
-    viewUpdates: 'Смотри последние обновления Dota 2.',
+    viewUpdates: 'Смотри последние обновления Dota 2',
     suggestedPlayers: 'Игроки для изучения',
     suggestedPlayersDesc: 'Впервые здесь? Посмотри профили нескольких про-игроков, чтобы увидеть, что умеет приложение.',
     favorites: 'Избранное',
@@ -119,7 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Не удалось загрузить матч: {error}',
     victory: 'Victory',
-    defeat: 'Поражение',
+    defeat: 'Defeat',
+    scoreboardAria: 'Таблица игроков',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -139,7 +140,11 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Прокрутите, чтобы увидеть весь график →',
   },
+  legal: {
+    navLabel: 'Правовая информация',
+  },
   notFound: {
+    loadError: 'Не удалось загрузить страницу',
     title: 'Страница не найдена',
     text: 'Такой страницы нет. Найдите игрока или вернитесь на главную.',
     home: 'На главную',
@@ -184,6 +189,7 @@ export default {
     readMore: 'Читать в Steam',
   },
   search: {
+    colId: 'Dota ID',
     colLastMatch: 'Последний матч',
     resultsFor: 'Результаты для «{query}»',
     errorLoad: 'Поиск не удался: {error}',
