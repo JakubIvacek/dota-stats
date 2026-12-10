@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Основная навигация',
       profile: 'Мой профиль',
       leaderboards: 'Leaderboards',
       updates: 'Обновления',
     },
     footer: {
+      navLabel: 'Подвал',
       disclaimer: 'Неофициальный фанатский инструмент, не связанный с Valve Corporation. Данные через {link}.',
       github: 'GitHub',
       updates: 'Обновления',
@@ -29,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · СТАТИСТИКА ИГРОКОВ',
     heading: 'Найди любого игрока Dota 2',
     tagline: 'Смотри недавние матчи, статистику по героям, винрейт и рост ранга.',
-    viewUpdates: 'Смотри последние обновления Dota 2.',
+    viewUpdates: 'Смотри последние обновления Dota 2',
     suggestedPlayers: 'Игроки для изучения',
     suggestedPlayersDesc: 'Впервые здесь? Посмотри профили нескольких про-игроков, чтобы увидеть, что умеет приложение.',
     favorites: 'Избранное',
@@ -90,6 +92,8 @@ export default {
     winrateByMode: 'Winrate по режимам (all time)',
   },
   matches: {
+    srWin: 'Победа',
+    srLoss: 'Поражение',
     filterHero: 'Hero',
     filterHeroAll: 'Все',
     filterMode: 'Mode',
@@ -115,6 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Не удалось загрузить матч: {error}',
     victory: 'Victory',
+    defeat: 'Defeat',
+    scoreboardAria: 'Таблица игроков',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -134,7 +140,19 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Прокрутите, чтобы увидеть весь график →',
   },
+  legal: {
+    navLabel: 'Правовая информация',
+  },
+  notFound: {
+    loadError: 'Не удалось загрузить страницу',
+    title: 'Страница не найдена',
+    text: 'Такой страницы нет. Найдите игрока или вернитесь на главную.',
+    home: 'На главную',
+  },
   player: {
+    sectionsNav: 'Разделы игрока',
+    tallyAria: 'Итог за всё время: {wins} побед, {losses} поражений',
+    vsFifty: 'к 50 %',
     errorLoad: 'Не удалось загрузить игрока: {error}',
     addFavorite: 'Добавить в избранное',
     removeFavorite: 'Убрать из избранного',
@@ -171,6 +189,8 @@ export default {
     readMore: 'Читать в Steam',
   },
   search: {
+    colId: 'Dota ID',
+    colLastMatch: 'Последний матч',
     resultsFor: 'Результаты для «{query}»',
     errorLoad: 'Поиск не удался: {error}',
     noResults: 'Игрок не найден.',

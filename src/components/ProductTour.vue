@@ -39,8 +39,8 @@ const demoRankTiers = [63, 75, 80]
           <LineChart
             :labels="['6/8', '6/16', '6/21', '6/28', '7/3', '7/10']"
             :datasets="[
-              { label: 'GPM', data: [520, 560, 540, 610, 545, 590], color: cssVar('--gold') },
-              { label: 'XPM', data: [740, 830, 780, 880, 720, 830], color: cssVar('--accent') },
+              { label: 'GPM', data: [520, 560, 540, 610, 545, 590], color: cssVar('--series-1') },
+              { label: 'XPM', data: [740, 830, 780, 880, 720, 830], color: cssVar('--series-2') },
             ]"
             :height="120"
           />
@@ -82,12 +82,12 @@ const demoRankTiers = [63, 75, 80]
           <li class="match-row">
             <span class="team-chip radiant" aria-hidden="true" />
             <span class="match-label">{{ t('home.features.matches.radiantWin') }}</span>
-            <span class="badge win">W</span>
+            <span class="badge loss">▼ L</span>
           </li>
           <li class="match-row">
             <span class="team-chip dire" aria-hidden="true" />
             <span class="match-label">{{ t('home.features.matches.direWin') }}</span>
-            <span class="badge loss">L</span>
+            <span class="badge win">▲ W</span>
           </li>
         </ul>
       </div>
@@ -118,7 +118,7 @@ const demoRankTiers = [63, 75, 80]
 .showcase {
   margin-top: var(--space-10);
   width: 100%;
-  max-width: 980px;
+  max-width: none;
   text-align: left;
 }
 

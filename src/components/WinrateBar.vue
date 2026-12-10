@@ -2,25 +2,33 @@
 import { computed } from 'vue'
 import { winratePct } from '../utils/format'
 
-/** Winrate ako číslo + tichý bar — na dlhých zoznamoch (heroes, mode splits)
- * sa percentá inak nedajú porovnávať očami. */
+/** Winrate as a number + ▲/▼ delta vs 50 % + a "rope" pulled across the
+ * river tick: light toward the win bank, violet toward the loss bank.
+ * The rope saturates at ±15 pp so long lists stay comparable by eye. */
 const props = defineProps<{
   win: number
   games: number
 }>()
 
-const ratio = computed(() => (props.games ? props.win / props.games : 0))
+const SATURATE_PP = 15
+
+const pct = computed(() => (props.games ? (props.win / props.games) * 100 : 0))
+const isWin = computed(() => pct.value >= 50)
+const delta = computed(() => Math.abs(pct.value - 50).toFixed(1))
+const pull = computed(() => Math.min((Math.abs(pct.value - 50) / SATURATE_PP) * 50, 50))
 </script>
 
 <template>
   <div class="wr">
-    <span class="wr-value">{{ winratePct(win, games) }} %</span>
-    <span class="wr-track">
-      <span
-        class="wr-fill"
-        :class="ratio >= 0.5 ? 'good' : 'bad'"
-        :style="{ width: `${ratio * 100}%` }"
-      />
+    <span class="wr-value">
+      {{ winratePct(win, games) }} %
+      <span v-if="games" class="wr-delta" :class="isWin ? 'wn' : 'ls'">
+        <span aria-hidden="true">{{ isWin ? '▲' : '▼' }}</span>
+        {{ isWin ? '+' : '−' }}{{ delta }}
+      </span>
+    </span>
+    <span class="rope" :class="{ empty: !games }" aria-hidden="true">
+      <i v-if="games" :class="isWin ? 'pull-w' : 'pull-l'" :style="{ width: `${pull}%` }" />
     </span>
   </div>
 </template>
@@ -33,26 +41,55 @@ const ratio = computed(() => (props.games ? props.win / props.games : 0))
 }
 
 .wr-value {
-  min-width: 3.6rem;
+  min-width: 4rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.wr-track {
-  width: 72px;
-  height: 5px;
-  border-radius: var(--radius-sm);
-  background: var(--grid);
-  overflow: hidden;
+.wr-delta {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  font-weight: var(--weight-bold);
 }
 
-.wr-fill {
+/* Banks: faint light on the win side, faint violet on the loss side. */
+.rope {
+  position: relative;
   display: block;
-  height: 100%;
-  border-radius: var(--radius-sm);
+  flex: none;
+  width: 96px;
+  height: 10px;
+  background: linear-gradient(90deg, #1d3038 50%, #1d1733 50%);
+}
+
+/* The river tick at 50 %. */
+.rope::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--river);
+  z-index: 2;
+}
+
+.rope i {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  z-index: 1;
   transition: width var(--duration-normal) var(--ease-out);
 }
 
-.wr-fill.good { background: var(--win); }
-.wr-fill.bad { background: var(--dire-strong); }
+.rope.empty { opacity: 0.4; }
+
+.pull-w { right: 50%; background: var(--win-fill); }
+.pull-l { left: 50%; background: var(--loss-fill); }
+
+@media (max-width: 760px) {
+  .rope { width: 64px; }
+}
 </style>

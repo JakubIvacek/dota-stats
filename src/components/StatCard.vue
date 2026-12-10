@@ -39,18 +39,15 @@ withDefaults(
 
 .stat.lg {
   padding: var(--space-5) var(--space-6);
-  background:
-    radial-gradient(180px 120px at 100% 0%, rgba(57, 135, 229, 0.1), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%),
-    var(--surface);
+  background: var(--river-soft);
+  border: 2px solid var(--river);
 }
 
 .label {
-  font-size: var(--text-xs);
+  font: 700 var(--text-xs) var(--font-body);
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
   color: var(--muted);
-  font-weight: var(--weight-semibold);
 }
 
 .value-row {
@@ -62,9 +59,9 @@ withDefaults(
 .value {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 6px 0 4px;
   font-variant-numeric: tabular-nums;
 }
 

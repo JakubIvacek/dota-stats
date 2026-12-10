@@ -26,14 +26,13 @@ const MAX_RECENTS_SHOWN = 4
 
 <template>
   <div class="landing">
-    <div class="glow" aria-hidden="true" />
-    <span class="eyebrow">{{ t('home.eyebrow') }}</span>
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
     <h1>{{ t('home.heading') }}</h1>
     <p class="muted lede">
       {{ t('home.tagline') }}
     </p>
-    <p class="muted updates-note">{{ t('home.viewUpdates') }}</p>
-    <SearchBox />
+    <RouterLink to="/updates" class="updates-note">{{ t('home.viewUpdates') }} →</RouterLink>
+    <SearchBox class="hero-search" />
 
     <section v-if="favorites.length" class="group">
       <h2>
@@ -96,7 +95,7 @@ const MAX_RECENTS_SHOWN = 4
       </div>
       <ul v-if="newsItems?.length" class="updates-list">
         <li v-for="item in newsItems.slice(0, MAX_UPDATES_SHOWN)" :key="item.gid" class="card update-entry">
-          <RouterLink to="/updates" class="update-title">{{ item.title }}</RouterLink>
+          <h3 class="update-heading"><RouterLink to="/updates" class="update-title">{{ item.title }}</RouterLink></h3>
           <div class="muted update-date">{{ formatDate(item.date, intlLocale) }}</div>
           <p class="update-excerpt">{{ newsExcerpt(item.contents, 140) }}</p>
           <a :href="item.url" target="_blank" rel="noopener" class="update-link">{{ t('updates.readMore') }} →</a>
@@ -111,57 +110,49 @@ const MAX_RECENTS_SHOWN = 4
 
 <style scoped>
 .landing {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
-  padding-top: 8vh;
+  gap: 14px;
+  padding-top: 56px;
   padding-bottom: var(--space-8);
   text-align: center;
-  overflow-x: hidden;
-}
-
-/* Ambient glow anchored behind the hero — gives the landing screen a focal
-   point instead of flat text floating on an empty page. */
-.glow {
-  position: absolute;
-  top: -6vh;
-  left: 50%;
-  width: min(900px, 140vw);
-  height: 420px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(57, 135, 229, 0.16), rgba(57, 135, 229, 0.04) 55%, transparent 75%);
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: -1;
 }
 
 .landing h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw + 1rem, var(--text-2xl));
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
-  background: linear-gradient(160deg, #fff 20%, #b9bec7 75%, var(--accent) 130%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  margin: 0;
+  font: 700 clamp(2rem, 3vw + 1rem, var(--text-2xl))/1.1 var(--font-display);
+  color: var(--ink);
 }
 
 .landing .lede {
-  max-width: 34rem;
+  max-width: 34em;
+  font-size: var(--text-md);
+  color: var(--ink-2);
 }
 
 .updates-note {
-  font-size: var(--text-sm);
-  margin-top: calc(-1 * var(--space-2));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--weight-bold);
+}
+
+.hero-search {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 6px;
+}
+
+.hero-search :deep(input),
+.hero-search :deep(button) {
+  min-height: 48px;
+  font-size: 16px;
 }
 
 .group {
-  margin-top: var(--space-8);
+  margin-top: 44px;
   width: 100%;
-  max-width: 980px;
   text-align: left;
 }
 
@@ -169,10 +160,6 @@ const MAX_RECENTS_SHOWN = 4
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  color: var(--muted);
 }
 
 .group-header {
@@ -211,7 +198,7 @@ const MAX_RECENTS_SHOWN = 4
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--space-3);
 }
 
@@ -229,7 +216,14 @@ const MAX_RECENTS_SHOWN = 4
 }
 
 .update-entry {
-  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.update-heading {
+  margin: 0;
+  font: 800 var(--text-base)/1.35 var(--font-body);
 }
 
 .update-title {
@@ -243,7 +237,6 @@ const MAX_RECENTS_SHOWN = 4
 
 .update-date {
   font-size: var(--text-sm);
-  margin-top: 0.15rem;
 }
 
 .update-excerpt {
@@ -253,8 +246,10 @@ const MAX_RECENTS_SHOWN = 4
 }
 
 .update-link {
-  display: inline-block;
-  margin-top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--accent);

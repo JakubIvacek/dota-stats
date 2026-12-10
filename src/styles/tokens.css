@@ -1,73 +1,96 @@
-/* Design tokens — single source of truth for color, type, space, radius,
-   elevation. Everything else in the app should reference these, never
-   hardcode a hex/px value that already exists here. */
+/* Design tokens — "Radiant ⟷ Dire" (H2 Neutral ground).
+   Single source of truth for color, type, space, radius, elevation.
+
+   Colour semantics are strict:
+   - OUTCOME (win/loss) is light vs dim violet, always paired with ▲/▼ or +/−.
+   - FACTION (Radiant/Dire) green-teal / ember is reserved for real team data
+     (match detail teams, advantage bands). Never use it to mean win/loss.
+   - The river cyan is the one interactive accent (links, focus, active tab).
+   - Chart series use neutral tokens (--series-1 light solid, --series-2 cyan dashed). */
 :root {
   /* ---- Surfaces ---------------------------------------------------- */
-  --page: #0b0c0e;
-  --surface: #15171b;
-  --surface-2: #1d2026;
-  --surface-3: #262a32; /* hover / active state on top of surface-2 */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --page: #101315;
+  --surface: #171b1e;
+  --surface-2: #1c2124;
+  --surface-3: #22292d;
+  --band: #13181b;
+  --border: #2b3236;
+  --border-strong: #3a4448;
+  --control-border: #6b8f9c; /* ≥3:1 against surfaces, for inputs/buttons */
 
   /* ---- Ink (text) ---------------------------------------------------- */
-  --ink: #f2f3f5;
-  --ink-2: #c4c7cd;
-  --muted: #8b8f97;
+  --ink: #eef1f2;
+  --ink-2: #c3cbce;
+  --muted: #a9b3b8;
+  --faint: #8a959b; /* placeholders only */
 
-  /* ---- Chart aids ---------------------------------------------------- */
-  --grid: #24272d;
-  --baseline: #343841;
-  --kda: #2fb88f; /* KDA trend line — deliberately distinct from win/loss green */
+  /* ---- River (interactive accent) ------------------------------------ */
+  --river: #6fd0e6;
+  --river-strong: #8fe3f2;
+  --river-ink: #08191e; /* text on a river-filled button */
+  --river-soft: #14262d;
+  --accent: var(--river);
+  --accent-soft: rgba(111, 208, 230, 0.14);
 
-  /* ---- Brand / semantic ---------------------------------------------- */
-  --accent: #3987e5;
-  --accent-soft: rgba(57, 135, 229, 0.14);
-  --gold: #c98500;
-  --gold-soft: rgba(201, 133, 0, 0.14);
-  --win: #26b04c;
-  --win-soft: rgba(38, 176, 76, 0.13);
-  --loss: #e0524f;
-  --loss-soft: rgba(224, 82, 79, 0.12);
+  /* ---- Outcome --------------------------------------------------------- */
+  --win: #e9f7fb;          /* win text */
+  --win-fill: #e8f0f2;     /* win bar / chip fill */
+  --win-ink: #0b1214;      /* text on win fill */
+  --win-soft: rgba(232, 240, 242, 0.1);
+  --loss: #a996d6;         /* loss text */
+  --loss-fill: #7d68b3;    /* loss bar / chip border */
+  --loss-ink: #c9bdf0;     /* text on loss plate */
+  --loss-plate: #221d33;
+  --loss-soft: rgba(125, 104, 179, 0.16);
 
-  /* ---- Radiant / Dire — team identity, not just win/loss reskinned --- */
-  --radiant: #26b04c;
-  --radiant-strong: #5fd785;
-  --radiant-soft: rgba(38, 176, 76, 0.12);
-  --radiant-wash: linear-gradient(180deg, rgba(38, 176, 76, 0.08), transparent 60%);
-  --dire: #e0524f;
-  --dire-strong: #f08c8a;
-  --dire-soft: rgba(224, 82, 79, 0.12);
-  --dire-wash: linear-gradient(180deg, rgba(224, 82, 79, 0.08), transparent 60%);
+  /* ---- Faction — team data only ---------------------------------------- */
+  --radiant: #3ddc97;
+  --radiant-strong: #6fe8b2;
+  --radiant-soft: rgba(61, 220, 151, 0.14);
+  --radiant-wash: linear-gradient(180deg, rgba(61, 220, 151, 0.07), transparent 60%);
+  --dire: #ff7a3d;
+  --dire-strong: #ff9d6e;
+  --dire-soft: rgba(255, 122, 61, 0.14);
+  --dire-wash: linear-gradient(180deg, rgba(255, 122, 61, 0.07), transparent 60%);
 
-  /* ---- Type scale -----------------------------------------------------
-     Body/UI: system stack (tables, labels, nav — optimized for density).
-     Display: same stack but heavier + tighter, reserved for stat numbers
-     and page headlines, so big numbers read as a distinct register
-     without pulling in a webfont dependency. */
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Display: distinct register for headlines + stat numbers, so the app doesn't
-     read as "system font everywhere". Falls back cleanly if the webfont is slow/blocked. */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* ---- Charts ------------------------------------------------------------ */
+  --grid: #262d31;
+  --baseline: #3a4448;
+  --series-1: #e8f0f2; /* primary series: light, solid */
+  --series-2: #6fd0e6; /* secondary series: cyan, dashed */
+  --kda: var(--series-1);
+  --heat-0: #262f33;
+  --heat-1: #2c7f92;
+  --heat-2: #4aa9bf;
+  --heat-3: #8fe3f2;
+  --heat-4: #e0f8fc;
 
-  --text-xs: 0.72rem;   /* eyebrow / table head */
-  --text-sm: 0.82rem;   /* secondary body */
-  --text-base: 0.94rem; /* body */
-  --text-md: 1.05rem;   /* section head */
-  --text-lg: 1.4rem;    /* page head */
-  --text-xl: 1.7rem;    /* stat card value */
-  --text-2xl: 2.4rem;   /* hero number / home headline */
-  --text-3xl: 2.8rem;   /* match score — the single largest number on the page */
+  /* ---- Neutral highlight (rank, MVP, notes) --------------------------------- */
+  --gold: #e2c27a;
+  --gold-soft: rgba(226, 194, 122, 0.12);
 
-  --weight-body: 400;
-  --weight-medium: 550;
-  --weight-semibold: 650;
-  --weight-bold: 750;
+  /* ---- Type -------------------------------------------------------------- */
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Unbounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --tracking-tight: -0.02em;
+  --text-xs: 0.75rem;   /* 12px — eyebrow / table head, the floor */
+  --text-sm: 0.875rem;  /* 14px — secondary body */
+  --text-base: 0.9375rem; /* 15px — body */
+  --text-md: 1.0625rem; /* 17px — panel heading (h2) */
+  --text-lg: 1.75rem;   /* 28px — page head (h1) */
+  --text-xl: 1.75rem;   /* stat card value */
+  --text-2xl: 2.5rem;   /* home headline */
+  --text-3xl: 3rem;     /* match score */
+
+  --weight-body: 500;
+  --weight-medium: 600;
+  --weight-semibold: 700;
+  --weight-bold: 800;
+
+  --tracking-tight: -0.01em;
   --tracking-normal: 0;
-  --tracking-wide: 0.04em;
-  --tracking-eyebrow: 0.07em;
+  --tracking-wide: 0.06em;
+  --tracking-eyebrow: 0.1em;
 
   /* ---- Spacing scale (4px base) ---------------------------------------- */
   --space-1: 0.25rem;
@@ -79,21 +102,26 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
 
-  /* ---- Radius — one scale, applied by role, never mixed freely -------- */
-  --radius-sm: 6px;  /* inputs, chips, item icons */
-  --radius-md: 8px;  /* buttons, badges-as-rects, nested controls */
-  --radius-lg: 12px; /* cards, panels */
-  --radius-pill: 999px; /* badges, tab pills */
+  /* ---- Radius ------------------------------------------------------------ */
+  --radius-sm: 4px;   /* chips, item icons */
+  --radius-md: 6px;   /* buttons, inputs */
+  --radius-lg: 10px;  /* panels */
+  --radius-pill: 999px;
 
-  /* ---- Elevation -----------------------------------------------------
-     Shadows carry a faint cool tint (not pure black) so they read as part
-     of the same dark surface, not a generic drop-shadow bolted on. */
-  --shadow-sm: 0 1px 2px rgba(4, 6, 12, 0.45);
-  --shadow-md: 0 1px 2px rgba(4, 6, 12, 0.45), 0 8px 24px -12px rgba(4, 6, 16, 0.65);
-  --shadow-lg: 0 4px 8px rgba(4, 6, 12, 0.5), 0 24px 56px -20px rgba(4, 6, 16, 0.75);
-  --shadow-glow-accent: 0 0 0 1px rgba(57, 135, 229, 0.25), 0 12px 32px -12px rgba(57, 135, 229, 0.35);
-  --shadow-glow-radiant: 0 0 0 1px rgba(38, 176, 76, 0.22), 0 12px 32px -12px rgba(38, 176, 76, 0.3);
-  --shadow-glow-dire: 0 0 0 1px rgba(224, 82, 79, 0.22), 0 12px 32px -12px rgba(224, 82, 79, 0.3);
+  /* ---- Slant (the river's diagonal, reused by hero chips & banners) -------- */
+  --slant: 9px;
+
+  /* ---- Elevation — flat by design; borders carry structure --------------- */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glow-accent: none;
+  --shadow-glow-radiant: none;
+  --shadow-glow-dire: none;
+
+  /* ---- Focus: two-tone ring visible on light AND dark fills ---------------- */
+  --focus-ring: 2px solid var(--river-strong);
+  --focus-halo: 0 0 0 2px #050607;
 
   /* ---- Motion --------------------------------------------------------- */
   --duration-fast: 140ms;

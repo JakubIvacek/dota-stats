@@ -25,62 +25,66 @@ const { data: results, loading, error } = useAsync(() =>
   <p v-else-if="!results?.length" class="muted">{{ t('search.noResults') }}</p>
 
   <div v-else class="card">
-    <RouterLink
-      v-for="r in results.slice(0, 20)"
-      :key="r.account_id"
-      :to="`/player/${r.account_id}`"
-      class="result"
-    >
-      <img :src="r.avatarfull" alt="" />
-      <span class="name">{{ r.personaname }}</span>
-      <span class="muted meta">
-        {{ t('search.idLabel', { id: r.account_id }) }}
-        <template v-if="r.last_match_time"> · {{ t('search.lastMatch', { time: timeAgo(Date.parse(r.last_match_time) / 1000, intlLocale) }) }}</template>
-      </span>
-    </RouterLink>
+    <div class="table-scroll" tabindex="0" role="region" :aria-label="t('search.resultsFor', { query: route.query.q })">
+      <table class="data">
+        <caption class="sr-only">{{ t('search.resultsFor', { query: route.query.q }) }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ t('leaderboard.colPlayer') }}</th>
+            <th scope="col" class="num id-col">{{ t('search.colId') }}</th>
+            <th scope="col">{{ t('search.colLastMatch') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in results.slice(0, 20)" :key="r.account_id">
+            <th scope="row">
+              <RouterLink :to="`/player/${r.account_id}`" class="result">
+                <img :src="r.avatarfull" alt="" width="56" height="32" />
+                <span class="name">{{ r.personaname }}</span>
+              </RouterLink>
+            </th>
+            <td class="num muted id-col">{{ r.account_id }}</td>
+            <td class="muted">
+              {{ r.last_match_time ? timeAgo(Date.parse(r.last_match_time) / 1000, intlLocale) : '—' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .hint {
-  margin-top: -0.2rem;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
-.card {
-  padding: 0.4rem;
-}
-
 .result {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.8rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: var(--radius-md);
+  gap: 12px;
+  min-height: 44px;
   color: var(--ink);
-  transition: background var(--duration-fast) var(--ease-out);
 }
 
-.result:hover,
-.result:focus-visible {
-  background: var(--surface-2);
-}
+.result:hover { color: var(--river-strong); }
 
 .result img {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
+  flex: none;
+  width: 56px;
+  height: 32px;
+  object-fit: cover;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
 }
 
 .name {
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
+  white-space: normal;
 }
 
-.meta {
-  font-size: 0.85rem;
+@media (max-width: 760px) {
+  .id-col { display: none; }
 }
 </style>

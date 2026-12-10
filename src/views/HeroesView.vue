@@ -22,6 +22,11 @@ type SortKey = 'name' | 'games' | 'win' | 'winrate' | 'last_played'
 const sortKey = ref<SortKey>('games')
 const sortDesc = ref(true)
 
+function ariaSort(key: SortKey) {
+  if (sortKey.value !== key) return undefined
+  return sortDesc.value ? 'descending' : 'ascending'
+}
+
 function sortBy(key: SortKey) {
   if (sortKey.value === key) {
     sortDesc.value = !sortDesc.value
@@ -63,20 +68,31 @@ const arrow = (key: SortKey) => (sortKey.value === key ? (sortDesc.value ? ' ▾
   <div v-else-if="error" class="error-box">{{ t('heroes.errorLoad', { error }) }}</div>
 
   <div v-else class="card">
-    <div class="table-scroll desktop-table">
+    <div class="table-scroll desktop-table" tabindex="0" role="region" :aria-label="t('player.tabHeroes')">
       <table class="data">
+        <caption class="sr-only">{{ t('player.tabHeroes') }}</caption>
         <thead>
           <tr>
-            <th class="sortable" @click="sortBy('name')">{{ t('heroes.colHero') }}{{ arrow('name') }}</th>
-            <th class="sortable num" @click="sortBy('games')">{{ t('heroes.colGames') }}{{ arrow('games') }}</th>
-            <th class="sortable num" @click="sortBy('win')">{{ t('heroes.colWins') }}{{ arrow('win') }}</th>
-            <th class="sortable" @click="sortBy('winrate')">{{ t('heroes.colWinrate') }}{{ arrow('winrate') }}</th>
-            <th class="sortable" @click="sortBy('last_played')">{{ t('heroes.colLastPlayed') }}{{ arrow('last_played') }}</th>
+            <th scope="col" class="sortable" :aria-sort="ariaSort('name')">
+              <button type="button" class="sort-btn" @click="sortBy('name')">{{ t('heroes.colHero') }}{{ arrow('name') }}</button>
+            </th>
+            <th scope="col" class="sortable num" :aria-sort="ariaSort('games')">
+              <button type="button" class="sort-btn" @click="sortBy('games')">{{ t('heroes.colGames') }}{{ arrow('games') }}</button>
+            </th>
+            <th scope="col" class="sortable num" :aria-sort="ariaSort('win')">
+              <button type="button" class="sort-btn" @click="sortBy('win')">{{ t('heroes.colWins') }}{{ arrow('win') }}</button>
+            </th>
+            <th scope="col" class="sortable" :aria-sort="ariaSort('winrate')">
+              <button type="button" class="sort-btn" @click="sortBy('winrate')">{{ t('heroes.colWinrate') }}{{ arrow('winrate') }}</button>
+            </th>
+            <th scope="col" class="sortable" :aria-sort="ariaSort('last_played')">
+              <button type="button" class="sort-btn" @click="sortBy('last_played')">{{ t('heroes.colLastPlayed') }}{{ arrow('last_played') }}</button>
+            </th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="h in rows" :key="h.hero_id" class="hero-row">
-            <td><HeroIcon :hero="h.hero" /></td>
+            <th scope="row"><HeroIcon :hero="h.hero" /></th>
             <td class="num">{{ h.games }}</td>
             <td class="num">{{ h.win }}</td>
             <td><WinrateBar :win="h.win" :games="h.games" /></td>
@@ -126,7 +142,6 @@ const arrow = (key: SortKey) => (sortKey.value === key ? (sortDesc.value ? ' ▾
 
 <style scoped>
 th.sortable {
-  cursor: pointer;
   user-select: none;
   transition: color var(--duration-fast) var(--ease-out);
 }

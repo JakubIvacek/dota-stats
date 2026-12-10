@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Основна навігація',
       profile: 'Мій профіль',
       leaderboards: 'Leaderboards',
       updates: 'Оновлення',
     },
     footer: {
+      navLabel: 'Нижній колонтитул',
       disclaimer: 'Неофіційний фанатський інструмент, не пов\'язаний з Valve Corporation. Дані через {link}.',
       github: 'GitHub',
       updates: 'Оновлення',
@@ -29,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · СТАТИСТИКА ГРАВЦІВ',
     heading: 'Знайди будь-якого гравця Dota 2',
     tagline: 'Дивись останні матчі, статистику по героях, вінрейт та прогрес рангу.',
-    viewUpdates: 'Дивись останні оновлення Dota 2.',
+    viewUpdates: 'Дивись останні оновлення Dota 2',
     suggestedPlayers: 'Гравці для перегляду',
     suggestedPlayersDesc: 'Вперше тут? Перевір профілі кількох про-гравців, щоб побачити, що вміє застосунок.',
     favorites: 'Улюблені',
@@ -90,6 +92,8 @@ export default {
     winrateByMode: 'Winrate за режимами (all time)',
   },
   matches: {
+    srWin: 'Перемога',
+    srLoss: 'Поразка',
     filterHero: 'Hero',
     filterHeroAll: 'Усі',
     filterMode: 'Mode',
@@ -115,6 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Не вдалося завантажити матч: {error}',
     victory: 'Victory',
+    defeat: 'Defeat',
+    scoreboardAria: 'Таблиця гравців',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -134,7 +140,19 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Прокрутіть, щоб побачити весь графік →',
   },
+  legal: {
+    navLabel: 'Правова інформація',
+  },
+  notFound: {
+    loadError: 'Не вдалося завантажити сторінку',
+    title: 'Сторінку не знайдено',
+    text: 'Такої сторінки немає. Знайдіть гравця або поверніться на головну.',
+    home: 'На головну',
+  },
   player: {
+    sectionsNav: 'Розділи гравця',
+    tallyAria: 'Підсумок за весь час: {wins} перемог, {losses} поразок',
+    vsFifty: 'до 50 %',
     errorLoad: 'Не вдалося завантажити гравця: {error}',
     addFavorite: 'Додати до улюблених',
     removeFavorite: 'Прибрати з улюблених',
@@ -171,6 +189,8 @@ export default {
     readMore: 'Читати в Steam',
   },
   search: {
+    colId: 'Dota ID',
+    colLastMatch: 'Останній матч',
     resultsFor: 'Результати для «{query}»',
     errorLoad: 'Пошук не вдався: {error}',
     noResults: 'Гравця не знайдено.',

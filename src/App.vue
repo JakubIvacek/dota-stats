@@ -21,10 +21,10 @@ function onLocaleChange(e: Event) {
   <header class="topbar">
     <div class="container topbar-inner">
       <RouterLink to="/" class="brand">
-        <img class="mark" src="/logo/logo.svg" alt="" width="24" height="24" />
+        <img class="mark" src="/logo/logo.svg" alt="" width="30" height="30" />
         Dota Stats
       </RouterLink>
-      <nav>
+      <nav class="main-nav" :aria-label="t('app.nav.label')">
         <RouterLink v-if="ACCOUNT_ID" :to="`/player/${ACCOUNT_ID}`">{{ t('app.nav.profile') }}</RouterLink>
         <RouterLink to="/leaderboard">{{ t('app.nav.leaderboards') }}</RouterLink>
         <RouterLink to="/updates">{{ t('app.nav.updates') }}</RouterLink>
@@ -50,6 +50,9 @@ function onLocaleChange(e: Event) {
               {{ l.code.toUpperCase() }}
             </option>
           </select>
+          <svg class="locale-chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
         </div>
       </div>
     </div>
@@ -62,7 +65,7 @@ function onLocaleChange(e: Event) {
   <footer class="footer">
     <div class="container footer-inner">
       <RouterLink to="/" class="footer-brand">
-        <img class="footer-mark" src="/logo/logo.svg" alt="" width="18" height="18" />
+        <img class="footer-mark" src="/logo/logo.svg" alt="" width="20" height="20" />
         Dota Stats
       </RouterLink>
 
@@ -72,7 +75,7 @@ function onLocaleChange(e: Event) {
         </template>
       </i18n-t>
 
-      <nav class="footer-links">
+      <nav class="footer-links" :aria-label="t('app.footer.navLabel')">
         <a href="https://github.com/JakubIvacek/Dota_app" target="_blank" rel="noopener">{{ t('app.footer.github') }}</a>
         <RouterLink to="/terms">{{ t('app.footer.terms') }}</RouterLink>
         <RouterLink to="/privacy">{{ t('app.footer.privacy') }}</RouterLink>
@@ -87,8 +90,7 @@ function onLocaleChange(e: Event) {
 
 <style scoped>
 .topbar {
-  background: rgba(11, 12, 14, 0.72);
-  backdrop-filter: blur(14px) saturate(1.3);
+  background: var(--page);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -97,161 +99,115 @@ function onLocaleChange(e: Event) {
 
 .topbar-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-6);
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
+  gap: 8px 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  font-size: 1.1rem;
+  gap: 10px;
+  min-height: 44px;
+  font: 700 17px var(--font-display);
   color: var(--ink);
-  letter-spacing: var(--tracking-tight);
-  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.brand:hover {
-  opacity: 0.85;
-}
+.brand:hover { color: var(--ink); }
 
 .mark {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   display: block;
-  filter: drop-shadow(0 2px 6px rgba(4, 6, 12, 0.4));
 }
 
-nav {
+.main-nav {
   display: flex;
-  gap: var(--space-3);
+  gap: 2px;
 }
 
-nav a {
-  position: relative;
+.main-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
   color: var(--ink-2);
-  font-weight: var(--weight-medium);
-  font-size: var(--text-base);
-  padding: 0.4rem 0.15rem;
-  transition: color var(--duration-fast) var(--ease-out);
+  font-weight: var(--weight-semibold);
+  border-bottom: 2px solid transparent;
 }
 
-nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -2px;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  transition: right var(--duration-normal) var(--ease-out);
-}
+.main-nav a:hover { color: var(--ink); }
 
-nav a:hover {
+.main-nav a.router-link-active {
   color: var(--ink);
+  border-bottom-color: var(--river);
 }
 
-nav a.router-link-active {
-  color: var(--ink);
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex: 0 1 470px;
+  min-width: 0;
 }
 
-nav a.router-link-active::after {
-  right: 0;
+.topbar-search {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .locale-wrap {
   position: relative;
   display: flex;
   align-items: center;
+  flex: none;
 }
 
-.locale-icon {
+.locale-icon,
+.locale-chev {
   position: absolute;
-  left: 0.55rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  color: var(--muted);
+  color: var(--ink);
   pointer-events: none;
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.locale-wrap:hover .locale-icon,
-.locale-wrap:focus-within .locale-icon {
-  color: var(--ink-2);
-}
+.locale-icon { left: 12px; width: 16px; height: 16px; }
+.locale-chev { right: 12px; width: 12px; height: 12px; }
 
 .locale-select {
-  background: var(--page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
-  padding: 0.3rem 0.5rem 0.3rem 1.7rem;
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
-}
-
-.locale-select:hover {
+  appearance: none;
+  min-height: 46px;
+  padding: 0 32px 0 36px;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
   color: var(--ink);
+  font: 800 var(--text-sm) var(--font-body);
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
 }
 
-.locale-select:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-}
+.locale-select:hover { background: var(--surface-3); }
 
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-left: auto;
-}
-
-@media (max-width: 720px) {
-  .topbar-inner {
-    flex-wrap: wrap;
-    row-gap: var(--space-2);
-  }
-
-  /* Riadok 1: brand vľavo, nav zarovnaná doprava (nech nesedí nalepená na
-     brand s prázdnym miestom za sebou). Riadok 2: search + locale ako jeden
-     blok, nech locale nevisí sám na vlastnom riadku (flex-wrap po
-     jednotlivých položkách je nespoľahlivý na úzkych šírkach). */
-  nav {
-    margin-left: auto;
-  }
-
+@media (max-width: 760px) {
+  .topbar-inner { column-gap: 10px; }
+  .brand { font-size: 15px; }
+  .main-nav { margin-left: auto; }
+  .main-nav a { padding: 0 8px; }
   .topbar-actions {
-    flex-basis: 100%;
-    min-width: 0;
+    flex: 1 1 100%;
     margin-left: 0;
   }
-
-  .topbar-search {
-    flex: 1 1 0%;
-    min-width: 0;
-  }
-
-  /* Na svojom vlastnom riadku nech input vyplní celú šírku namiesto toho,
-     aby zostal pri desktopových 220px a nechal za tlačidlom prázdny pás. */
-  .topbar-search :deep(input) {
-    max-width: none;
-  }
+  .topbar-search :deep(input) { width: auto; }
 }
 
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--page);
   margin-top: var(--space-8);
 }
 
@@ -259,69 +215,65 @@ nav a.router-link-active::after {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-6);
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
+  gap: 4px 20px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: var(--text-sm);
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.footer-brand:hover {
+  gap: 8px;
+  min-height: 44px;
+  font: 700 var(--text-sm) var(--font-display);
   color: var(--ink);
 }
 
+.footer-brand:hover { color: var(--ink); }
+
 .footer-mark {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   display: block;
-  opacity: 0.9;
 }
 
 .footer-disclaimer {
   flex: 1 1 260px;
   margin: 0;
   color: var(--muted);
-  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
 .footer-disclaimer a {
-  color: var(--muted);
+  color: var(--river-strong);
   text-decoration: underline;
   text-underline-offset: 2px;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.footer-disclaimer a:hover {
-  color: var(--ink-2);
 }
 
 .footer-links {
   display: flex;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: 0 18px;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink-2);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  transition: color var(--duration-fast) var(--ease-out);
+  font-weight: var(--weight-semibold);
+  border-bottom: 2px solid transparent;
 }
 
-.footer-links a:hover {
+.footer-links a:hover { color: var(--ink); }
+
+.footer-links a.router-link-active {
   color: var(--ink);
+  border-bottom-color: var(--river);
 }
 
 .footer-copy {
-  font-size: var(--text-xs);
+  color: var(--muted);
 }
 </style>

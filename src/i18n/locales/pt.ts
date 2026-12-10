@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: 'Navegação principal',
       profile: 'Meu perfil',
       leaderboards: 'Leaderboards',
       updates: 'Novidades',
     },
     footer: {
+      navLabel: 'Rodapé',
       disclaimer: 'Ferramenta não oficial de fã, sem vínculo com a Valve Corporation. Dados via {link}.',
       github: 'GitHub',
       updates: 'Novidades',
@@ -29,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · ESTATÍSTICAS DE JOGADORES',
     heading: 'Pesquise qualquer jogador de Dota 2',
     tagline: 'Veja partidas recentes, desempenho por herói, winrate e progresso de rank.',
-    viewUpdates: 'Veja as últimas atualizações de Dota 2.',
+    viewUpdates: 'Veja as últimas atualizações de Dota 2',
     suggestedPlayers: 'Jogadores para explorar',
     suggestedPlayersDesc: 'Novo por aqui? Confira alguns perfis de jogadores profissionais para ver o que o app pode mostrar.',
     favorites: 'Favoritos',
@@ -90,6 +92,8 @@ export default {
     winrateByMode: 'Winrate por modo (all time)',
   },
   matches: {
+    srWin: 'Vitória',
+    srLoss: 'Derrota',
     filterHero: 'Hero',
     filterHeroAll: 'Todos',
     filterMode: 'Mode',
@@ -115,6 +119,8 @@ export default {
   matchDetail: {
     errorLoad: 'Falha ao carregar partida: {error}',
     victory: 'Victory',
+    defeat: 'Defeat',
+    scoreboardAria: 'Placar',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -134,7 +140,19 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Arraste para ver a linha do tempo completa →',
   },
+  legal: {
+    navLabel: 'Jurídico',
+  },
+  notFound: {
+    loadError: 'Não foi possível carregar a página',
+    title: 'Página não encontrada',
+    text: 'Esta página não existe. Procure um jogador ou volte ao início.',
+    home: 'Voltar ao início',
+  },
   player: {
+    sectionsNav: 'Seções do jogador',
+    tallyAria: 'Saldo total: {wins} vitórias, {losses} derrotas',
+    vsFifty: 'vs. 50 %',
     errorLoad: 'Falha ao carregar jogador: {error}',
     addFavorite: 'Adicionar aos favoritos',
     removeFavorite: 'Remover dos favoritos',
@@ -171,6 +189,8 @@ export default {
     readMore: 'Ler na Steam',
   },
   search: {
+    colId: 'Dota ID',
+    colLastMatch: 'Última partida',
     resultsFor: 'Resultados para "{query}"',
     errorLoad: 'Busca falhou: {error}',
     noResults: 'Nenhum jogador encontrado.',

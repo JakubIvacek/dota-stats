@@ -187,7 +187,7 @@ async function refreshFromOpenDota() {
 
   <div v-else-if="!rows.length && noFiltersActive" class="card empty-state">
     <p class="muted">{{ t('matches.notIndexedText') }}</p>
-    <button class="refresh-btn" :disabled="refreshing" @click="refreshFromOpenDota">
+    <button class="refresh-btn btn" :disabled="refreshing" @click="refreshFromOpenDota">
       {{ refreshing ? t('matches.refreshRequesting') : t('matches.refreshIdle') }}
     </button>
     <p v-if="refreshError" class="error-box">{{ refreshError }}</p>
@@ -195,23 +195,31 @@ async function refreshFromOpenDota() {
   <p v-else-if="!rows.length" class="muted">{{ t('matches.emptyFiltered') }}</p>
 
   <div v-else class="card">
-    <div class="table-scroll desktop-table">
+    <div class="table-scroll desktop-table" tabindex="0" role="region" :aria-label="t('player.tabMatches')">
       <table class="data">
+        <caption class="sr-only">{{ t('player.tabMatches') }}</caption>
         <thead>
           <tr>
-            <th>Hero</th>
-            <th>{{ t('matches.colResult') }}</th>
-            <th>K / D / A</th>
-            <th class="num">{{ t('matches.colDuration') }}</th>
-            <th>{{ t('matches.colMode') }}</th>
-            <th>{{ t('matches.colPlayed') }}</th>
+            <th scope="col">{{ t('heroes.colHero') }}</th>
+            <th scope="col">{{ t('matches.colResult') }}</th>
+            <th scope="col">K / D / A</th>
+            <th scope="col" class="num">{{ t('matches.colDuration') }}</th>
+            <th scope="col">{{ t('matches.colMode') }}</th>
+            <th scope="col" aria-sort="descending">{{ t('matches.colPlayed') }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="m in rows" :key="m.match_id" class="clickable" @click="openMatch(m.match_id)">
-            <td><HeroIcon :hero="m.hero" /></td>
+            <th scope="row">
+              <RouterLink :to="`/matches/${m.match_id}`" class="row-link" @click.stop>
+                <HeroIcon :hero="m.hero" />
+              </RouterLink>
+            </th>
             <td>
-              <span class="badge" :class="m.won ? 'win' : 'loss'">{{ m.won ? 'W' : 'L' }}</span>
+              <span class="badge" :class="m.won ? 'win' : 'loss'">
+                <span aria-hidden="true">{{ m.won ? '▲ W' : '▼ L' }}</span>
+                <span class="sr-only">{{ m.won ? t('matches.srWin') : t('matches.srLoss') }}</span>
+              </span>
             </td>
             <td>{{ m.kills }} / {{ m.deaths }} / {{ m.assists }}</td>
             <td class="num">{{ formatDuration(m.duration) }}</td>
@@ -231,8 +239,13 @@ async function refreshFromOpenDota() {
         @click="openMatch(m.match_id)"
       >
         <div class="match-card-top">
-          <HeroIcon :hero="m.hero" />
-          <span class="badge" :class="m.won ? 'win' : 'loss'">{{ m.won ? 'W' : 'L' }}</span>
+          <RouterLink :to="`/matches/${m.match_id}`" class="row-link" @click.stop>
+            <HeroIcon :hero="m.hero" />
+          </RouterLink>
+          <span class="badge" :class="m.won ? 'win' : 'loss'">
+            <span aria-hidden="true">{{ m.won ? '▲ W' : '▼ L' }}</span>
+            <span class="sr-only">{{ m.won ? t('matches.srWin') : t('matches.srLoss') }}</span>
+          </span>
         </div>
         <div class="match-card-stats">
           <span>{{ m.kills }} / {{ m.deaths }} / {{ m.assists }}</span>
@@ -247,7 +260,7 @@ async function refreshFromOpenDota() {
 
     <div ref="sentinel" class="scroll-footer">
       <span v-if="loadingMore" class="muted">{{ t('matches.loadingMore') }}</span>
-      <button v-else-if="hasMore" class="load-more" @click="loadPage(false)">
+      <button v-else-if="hasMore" class="load-more btn btn-ghost" @click="loadPage(false)">
         {{ t('matches.loadMore') }}
       </button>
       <span v-else class="muted">{{ t('matches.endOfHistory', { n: rows.length }, rows.length) }}</span>
@@ -429,17 +442,9 @@ async function refreshFromOpenDota() {
   transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 }
 
-.match-card.win {
-  border-color: var(--win-soft);
-  border-left-color: var(--radiant-strong);
-  background: var(--radiant-wash);
-}
-
-.match-card.loss {
-  border-color: var(--loss-soft);
-  border-left-color: var(--dire-strong);
-  background: var(--dire-wash);
-}
+/* Outcome, not faction: light edge = win, violet edge = loss (+ the W/L badge). */
+.match-card.win { border-left-color: var(--win-fill); }
+.match-card.loss { border-left-color: var(--loss-fill); }
 
 .match-card:hover,
 .match-card:active {
@@ -448,18 +453,9 @@ async function refreshFromOpenDota() {
 }
 
 .match-card.win:hover,
-.match-card.win:active {
-  border-color: var(--win-soft);
-  border-left-color: var(--radiant-strong);
-  background: var(--radiant-wash), var(--surface-2);
-}
-
+.match-card.win:active { border-left-color: var(--win-fill); }
 .match-card.loss:hover,
-.match-card.loss:active {
-  border-color: var(--loss-soft);
-  border-left-color: var(--dire-strong);
-  background: var(--dire-wash), var(--surface-2);
-}
+.match-card.loss:active { border-left-color: var(--loss-fill); }
 
 .match-card-top {
   display: flex;
@@ -485,4 +481,12 @@ async function refreshFromOpenDota() {
   margin-top: 0.2rem;
   font-size: var(--text-sm);
 }
+.row-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink);
+}
+
+.row-link:hover { color: var(--river-strong); }
 </style>

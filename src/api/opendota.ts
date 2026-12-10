@@ -30,14 +30,28 @@ const CONSTANTS_TTL = 24 * 60 * MINUTE
 // "loadovať" dve minúty.
 const FETCH_TIMEOUT_MS = 12_000
 
-export async function fetchJsonFromUrl<T>(
+// Requests already on the wire, keyed by URL — two components asking for the
+// same resource at once share one request instead of hitting the rate limit twice.
+const inFlight = new Map<string, Promise<unknown>>()
+
+export function fetchJsonFromUrl<T>(
   url: string,
   ttl = DEFAULT_TTL,
   label = 'HTTP',
   timeoutMs = FETCH_TIMEOUT_MS,
 ): Promise<T> {
   const cached = memoryCache.get(url)
-  if (cached && cached.expires > Date.now()) return cached.data as T
+  if (cached && cached.expires > Date.now()) return Promise.resolve(cached.data as T)
+
+  const pending = inFlight.get(url)
+  if (pending) return pending as Promise<T>
+
+  const request = requestJson<T>(url, ttl, label, timeoutMs).finally(() => inFlight.delete(url))
+  inFlight.set(url, request)
+  return request
+}
+
+async function requestJson<T>(url: string, ttl: number, label: string, timeoutMs: number): Promise<T> {
 
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), timeoutMs)

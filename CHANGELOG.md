@@ -15,6 +15,38 @@ a dated version section when released.
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-10
+
+### Changed
+
+- Full visual redesign, "Radiant ⟷ Dire": graphite surfaces, a river-cyan
+  interactive accent, Unbounded + Manrope fonts, and a new river logo mark
+  (logo, wordmark, favicon, apple-touch icon). Win/loss colours (light /
+  violet) are kept strictly separate from the faction colours (green / orange,
+  used only for team data); W/L is always also marked with ▲/▼.
+- Player profile header is now a full-width river band with a winrate "spine"
+  (winrate, delta vs. 50 %, W/L tally bar); the all-time stat card moved into
+  it.
+- Winrate bars are now a tug-of-war "rope" centred on 50 %, with a ▲/▼ delta.
+- Match detail team headers are slanted faction banners; chart series use a
+  solid light line plus a dashed cyan line instead of gold/accent.
+- Search results are a real table (player, Dota ID, last match).
+- Accessibility pass across all pages: real table semantics (captions,
+  scoped headers, `aria-sort`), one `h1` per page, a two-tone focus ring,
+  ≥44px targets, labelled scroll regions and keyboard-reachable match cards.
+
+### Added
+
+- 404 page for unknown routes (previously a blank page).
+- Terms/Privacy tabs linking the two legal pages.
+
+### Fixed
+
+- Switching players could briefly show — or, if the request failed, keep —
+  the previous player's winrate; stale responses are now ignored.
+- Identical OpenDota requests made at the same time are now shared instead
+  of sent twice.
+
 ## [0.13.0] — 2026-07-19
 
 ### Added

@@ -1,11 +1,13 @@
 const en = {
   app: {
     nav: {
+      label: 'Main',
       profile: 'My profile',
       leaderboards: 'Leaderboards',
       updates: 'Updates',
     },
     footer: {
+      navLabel: 'Footer',
       disclaimer: 'Unofficial fan tool, not affiliated with Valve Corporation. Data via {link}.',
       github: 'GitHub',
       updates: 'Updates',
@@ -88,6 +90,8 @@ const en = {
     winrateByMode: 'Winrate by mode (all time)',
   },
   matches: {
+    srWin: 'Win',
+    srLoss: 'Loss',
     filterHero: 'Hero',
     filterHeroAll: 'All',
     filterMode: 'Mode',
@@ -113,6 +117,8 @@ const en = {
   matchDetail: {
     errorLoad: 'Failed to load match: {error}',
     victory: 'Victory',
+    defeat: 'Defeat',
+    scoreboardAria: 'Scoreboard',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -132,7 +138,19 @@ const en = {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Scroll to see the full timeline →',
   },
+  legal: {
+    navLabel: 'Legal',
+  },
+  notFound: {
+    loadError: 'Couldn\'t load this page',
+    title: 'Page not found',
+    text: 'This page doesn\'t exist. Search for a player or go back to the start.',
+    home: 'Back to home',
+  },
   player: {
+    sectionsNav: 'Player sections',
+    tallyAria: 'All-time tally: {wins} wins, {losses} losses',
+    vsFifty: 'vs 50 %',
     errorLoad: 'Failed to load player: {error}',
     addFavorite: 'Add to favorites',
     removeFavorite: 'Remove from favorites',
@@ -169,6 +187,8 @@ const en = {
     readMore: 'Read on Steam',
   },
   search: {
+    colId: 'Dota ID',
+    colLastMatch: 'Last match',
     resultsFor: 'Results for "{query}"',
     errorLoad: 'Search failed: {error}',
     noResults: 'No player found.',

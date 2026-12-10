@@ -3,11 +3,13 @@ import type { Messages } from './en'
 export default {
   app: {
     nav: {
+      label: '主导航',
       profile: '我的主页',
       leaderboards: 'Leaderboards',
       updates: '更新',
     },
     footer: {
+      navLabel: '页脚',
       disclaimer: '非官方粉丝制作工具,与 Valve Corporation 无关。数据来自 {link}。',
       github: 'GitHub',
       updates: '更新',
@@ -29,7 +31,7 @@ export default {
     eyebrow: 'DOTA 2 · 玩家数据',
     heading: '搜索任意 Dota 2 玩家',
     tagline: '查看最近对局、英雄表现、胜率和段位进度。',
-    viewUpdates: '查看最新 Dota 2 更新。',
+    viewUpdates: '查看最新 Dota 2 更新',
     suggestedPlayers: '值得一看的玩家',
     suggestedPlayersDesc: '第一次来？看看几位职业选手的资料，了解这个应用能展示什么。',
     favorites: '收藏',
@@ -90,6 +92,8 @@ export default {
     winrateByMode: '各模式胜率(all time)',
   },
   matches: {
+    srWin: '胜',
+    srLoss: '负',
     filterHero: 'Hero',
     filterHeroAll: '全部',
     filterMode: 'Mode',
@@ -114,6 +118,8 @@ export default {
   matchDetail: {
     errorLoad: '对局加载失败:{error}',
     victory: 'Victory',
+    defeat: 'Defeat',
+    scoreboardAria: '记分板',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -132,7 +138,19 @@ export default {
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← 滑动查看完整时间线 →',
   },
+  legal: {
+    navLabel: '法律信息',
+  },
+  notFound: {
+    loadError: '无法加载此页面',
+    title: '页面不存在',
+    text: '此页面不存在。搜索玩家或返回首页。',
+    home: '返回首页',
+  },
   player: {
+    sectionsNav: '玩家栏目',
+    tallyAria: '总战绩：{wins} 胜，{losses} 负',
+    vsFifty: '对比 50 %',
     errorLoad: '玩家加载失败:{error}',
     addFavorite: '添加到收藏',
     removeFavorite: '从收藏中移除',
@@ -168,6 +186,8 @@ export default {
     readMore: '在 Steam 上阅读',
   },
   search: {
+    colId: 'Dota ID',
+    colLastMatch: '最近比赛',
     resultsFor: '“{query}” 的搜索结果',
     errorLoad: '搜索失败:{error}',
     noResults: '未找到玩家。',

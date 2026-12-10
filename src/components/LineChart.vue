@@ -198,12 +198,14 @@ const BORDER_STRONG = cssVar('--border-strong')
 function buildData() {
   return {
     labels: props.labels,
-    datasets: props.datasets.map((d) => ({
+    // Series 2+ are dashed so two lines never rely on hue alone.
+    datasets: props.datasets.map((d, i) => ({
       label: d.label,
       data: d.data,
       borderColor: d.color,
       backgroundColor: d.color,
       borderWidth: 2.5,
+      borderDash: i === 0 ? [] : [6, 4],
       pointRadius: 0,
       pointHoverRadius: 4,
       tension: 0.3,
@@ -269,7 +271,7 @@ function buildTeamSplitPlugin(config: NonNullable<typeof props.teamSplit>): Plug
       const drawLabel = (text: string, color: string, midY: number) => {
         ctx.save()
         ctx.fillStyle = color
-        ctx.font = `600 11px ${FONT_BODY}`
+        ctx.font = `700 12px ${FONT_BODY}`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
         ctx.translate(chartArea.left + 8, midY)
@@ -458,7 +460,7 @@ onMounted(() => {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { color: MUTED, maxTicksLimit: 6, maxRotation: 0 },
+          ticks: { color: MUTED, maxTicksLimit: 6, maxRotation: 0, font: { size: 12, family: FONT_BODY } },
         },
         y: {
           // Nulová os výraznejšia — pri gold/XP advantage oddeľuje Radiant/Dire.
@@ -469,6 +471,7 @@ onMounted(() => {
           },
           ticks: {
             color: MUTED,
+            font: { size: 12, family: FONT_BODY },
             callback: (value) => (props.yFormat ? props.yFormat(Number(value)) : value),
           },
           ...(props.teamSplit ? symmetricBounds() : {}),
@@ -512,8 +515,12 @@ onBeforeUnmount(() => {
          only gives a fixed +10px regardless of padding, so the gap to the plot
          area below never grows the way you'd expect from labels.padding. -->
     <ul v-if="datasets.length > 1" class="chart-legend">
-      <li v-for="d in datasets" :key="d.label" class="chart-legend-item">
-        <span class="chart-legend-dot" :style="{ backgroundColor: d.color }"></span>
+      <li v-for="(d, i) in datasets" :key="d.label" class="chart-legend-item">
+        <span
+          class="chart-legend-dot"
+          :class="{ dashed: i > 0 }"
+          :style="{ color: d.color }"
+        ></span>
         {{ d.label }}
       </li>
     </ul>
@@ -634,11 +641,16 @@ onBeforeUnmount(() => {
   color: var(--ink-2);
 }
 
+/* Line swatch mirrors the series stroke: solid or dashed, in currentColor. */
 .chart-legend-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: var(--radius-sm);
+  width: 22px;
+  height: 0;
+  border-top: 3px solid currentColor;
   display: inline-block;
+}
+
+.chart-legend-dot.dashed {
+  border-top-style: dashed;
 }
 
 .kill-marker {
