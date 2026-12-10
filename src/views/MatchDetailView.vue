@@ -370,10 +370,10 @@ const itemPurchaseMarkers = computed(() => {
     <Breadcrumb :items="breadcrumbItems" show-back-arrow class="page-breadcrumb" />
 
     <section class="card match-hero" :class="data.match.radiant_win ? 'radiant' : 'dire'">
-      <div class="hero-verdict">
+      <h1 class="hero-verdict">
         <TeamGlyph :side="data.match.radiant_win ? 'radiant' : 'dire'" />
         {{ data.match.radiant_win ? 'Radiant' : 'Dire' }} {{ t('matchDetail.victory') }}
-      </div>
+      </h1>
       <div class="score">
         <span class="side radiant" :class="{ loser: !data.match.radiant_win }">
           {{ data.match.radiant_score }}
@@ -395,24 +395,33 @@ const itemPurchaseMarkers = computed(() => {
         { name: 'Radiant', players: radiant, won: data.match.radiant_win },
         { name: 'Dire', players: dire, won: !data.match.radiant_win },
       ]" :key="team.name" class="card team" :class="team.name.toLowerCase()">
-      <h2 class="team-name">
-        <TeamGlyph :side="team.name.toLowerCase() as 'radiant' | 'dire'" />
-        {{ team.name }}
-        <span v-if="team.won" class="badge win">{{ t('matchDetail.victory') }}</span>
+      <!-- Slanted banner: the one place two sides really face each other. -->
+      <h2 class="team-banner" :class="team.name.toLowerCase()">
+        <template v-if="team.name === 'Radiant'">
+          <span aria-hidden="true">◀</span> {{ team.name }} ·
+          {{ team.won ? t('matchDetail.victory') : t('matchDetail.defeat') }}
+          <span aria-hidden="true">{{ team.won ? '▲' : '▼' }}</span>
+        </template>
+        <template v-else>
+          <span aria-hidden="true">{{ team.won ? '▲' : '▼' }}</span>
+          {{ team.won ? t('matchDetail.victory') : t('matchDetail.defeat') }} · {{ team.name }}
+          <span aria-hidden="true">▶</span>
+        </template>
       </h2>
-      <div class="table-scroll desktop-table">
+      <div class="table-scroll desktop-table" tabindex="0" role="region" :aria-label="`${team.name} scoreboard`">
         <table class="data">
+          <caption class="sr-only">{{ team.name }}, {{ team.won ? t('matchDetail.victory') : t('matchDetail.defeat') }}</caption>
           <thead>
             <tr>
-              <th>Hero</th>
-              <th>{{ t('matchDetail.colPlayer') }}</th>
-              <th class="num">LVL</th>
-              <th>K / D / A</th>
-              <th class="num">Net</th>
-              <th class="num">GPM / XPM</th>
-              <th class="num">LH / DN</th>
-              <th class="num">DMG</th>
-              <th>{{ t('matchDetail.colItems') }}</th>
+              <th scope="col">{{ t('heroes.colHero') }}</th>
+              <th scope="col">{{ t('matchDetail.colPlayer') }}</th>
+              <th scope="col" class="num">LVL</th>
+              <th scope="col">K / D / A</th>
+              <th scope="col" class="num">Net</th>
+              <th scope="col" class="num">GPM / XPM</th>
+              <th scope="col" class="num">LH / DN</th>
+              <th scope="col" class="num">DMG</th>
+              <th scope="col">{{ t('matchDetail.colItems') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -424,13 +433,13 @@ const itemPurchaseMarkers = computed(() => {
               <td>
                 <HeroIcon :hero="p.hero" :show-name="false" />
               </td>
-              <td class="name">
+              <th scope="row" class="name">
                 <RouterLink v-if="p.account_id != null" :to="`/player/${p.account_id}`">
                   {{ p.personaname ?? t('common.playerFallback', { id: p.account_id }) }}
                 </RouterLink>
                 <span v-else class="muted">{{ t('matchDetail.anonymous') }}</span>
                 <span v-if="p.isMvp" class="mvp-tag">★ MVP</span>
-              </td>
+              </th>
               <td class="num">{{ p.level }}</td>
               <td class="emphasis">{{ p.kills }} / {{ p.deaths }} / {{ p.assists }}</td>
               <td class="num dim">{{ p.net_worth != null ? formatK(p.net_worth) : '—' }}</td>
@@ -648,11 +657,9 @@ const itemPurchaseMarkers = computed(() => {
 
 .score .side.radiant { color: var(--radiant); }
 .score .side.dire { color: var(--dire); }
-.score .side.loser { opacity: 0.5; }
+.score .side.loser { opacity: 0.75; }
 
 /* Glow only the winning side's digits — the losing side stays flat via .loser opacity. */
-.score .side.radiant:not(.loser) { text-shadow: 0 0 24px rgba(38, 176, 76, 0.45); }
-.score .side.dire:not(.loser) { text-shadow: 0 0 24px rgba(224, 82, 79, 0.45); }
 
 .score-sep { color: var(--muted); }
 
@@ -923,4 +930,28 @@ td.emphasis,
   margin-left: var(--space-2);
   cursor: pointer;
 }
+.hero-verdict {
+  font-family: var(--font-display);
+}
+
+/* Slanted solid banners, faction-filled (team data). Dark ink passes 4.5:1 on both. */
+.team-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--space-3);
+  padding: 8px 28px;
+  width: fit-content;
+  font: 800 var(--text-md) var(--font-display);
+  color: #07130d;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+.team-banner.radiant { background: var(--radiant); }
+.team-banner.dire {
+  background: var(--dire);
+  color: #1a0b03;
+}
+
+.team.dire .team-banner { margin-left: auto; display: flex; width: fit-content; }
 </style>

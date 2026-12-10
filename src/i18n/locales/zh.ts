@@ -118,6 +118,7 @@ export default {
   matchDetail: {
     errorLoad: '对局加载失败:{error}',
     victory: 'Victory',
+    defeat: '失败',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -135,6 +136,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← 滑动查看完整时间线 →',
+  },
+  notFound: {
+    title: '页面不存在',
+    text: '此页面不存在。搜索玩家或返回首页。',
+    home: '返回首页',
   },
   player: {
     sectionsNav: '玩家栏目',

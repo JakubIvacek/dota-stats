@@ -20,6 +20,7 @@ export const router = createRouter({
     { path: '/updates', name: 'updates', component: () => import('./views/UpdatesView.vue') },
     { path: '/terms', name: 'terms', component: () => import('./views/TermsView.vue') },
     { path: '/privacy', name: 'privacy', component: () => import('./views/PrivacyView.vue') },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue') },
   ],
 })
 

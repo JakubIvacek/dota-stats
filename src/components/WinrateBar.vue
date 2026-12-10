@@ -22,13 +22,13 @@ const pull = computed(() => Math.min((Math.abs(pct.value - 50) / SATURATE_PP) * 
   <div class="wr">
     <span class="wr-value">
       {{ winratePct(win, games) }} %
-      <span class="wr-delta" :class="isWin ? 'wn' : 'ls'">
+      <span v-if="games" class="wr-delta" :class="isWin ? 'wn' : 'ls'">
         <span aria-hidden="true">{{ isWin ? '▲' : '▼' }}</span>
         {{ isWin ? '+' : '−' }}{{ delta }}
       </span>
     </span>
-    <span class="rope" aria-hidden="true">
-      <i :class="isWin ? 'pull-w' : 'pull-l'" :style="{ width: `${pull}%` }" />
+    <span class="rope" :class="{ empty: !games }" aria-hidden="true">
+      <i v-if="games" :class="isWin ? 'pull-w' : 'pull-l'" :style="{ width: `${pull}%` }" />
     </span>
   </div>
 </template>
@@ -83,6 +83,8 @@ const pull = computed(() => Math.min((Math.abs(pct.value - 50) / SATURATE_PP) * 
   z-index: 1;
   transition: width var(--duration-normal) var(--ease-out);
 }
+
+.rope.empty { opacity: 0.4; }
 
 .pull-w { right: 50%; background: var(--win-fill); }
 .pull-l { left: 50%; background: var(--loss-fill); }
