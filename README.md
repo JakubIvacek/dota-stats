@@ -41,7 +41,7 @@ served through OpenDota.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Player dashboard — winrate, most played heroes, KDA trend" width="100%">
+  <img src="docs/screenshots/dashboard.png" alt="Player dashboard — winrate, most played heroes, winrate by game mode" width="100%">
   <br><em>Player dashboard — all-time and recent winrate, most played heroes, KDA trend</em>
 </p>
 
