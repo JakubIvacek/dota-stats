@@ -184,6 +184,7 @@ export default {
     readMore: "Steam'de oku",
   },
   search: {
+    colLastMatch: 'Son maç',
     resultsFor: '"{query}" için sonuçlar',
     errorLoad: 'Arama başarısız oldu: {error}',
     noResults: 'Oyuncu bulunamadı.',

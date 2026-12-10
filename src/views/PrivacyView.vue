@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAppLocale } from '../composables/useAppLocale'
+import LegalTabs from '../components/LegalTabs.vue'
 
 const EFFECTIVE_DATE = '2026-07-11'
 const { t } = useAppLocale()
@@ -7,6 +8,7 @@ const { t } = useAppLocale()
 
 <template>
   <div class="legal">
+    <LegalTabs />
     <h1>{{ t('privacy.title') }}</h1>
     <p class="muted">{{ t('privacy.effectiveDate', { date: EFFECTIVE_DATE }) }}</p>
 
@@ -55,8 +57,8 @@ const { t } = useAppLocale()
 
 <style scoped>
 .legal {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: 720px;
+  margin: var(--space-4) auto 0;
 }
 
 .legal h1 {
@@ -86,7 +88,9 @@ const { t } = useAppLocale()
 }
 
 .legal a {
-  color: var(--accent);
+  color: var(--river-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .legal code {

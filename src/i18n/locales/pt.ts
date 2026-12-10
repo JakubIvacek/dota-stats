@@ -184,6 +184,7 @@ export default {
     readMore: 'Ler na Steam',
   },
   search: {
+    colLastMatch: 'Última partida',
     resultsFor: 'Resultados para "{query}"',
     errorLoad: 'Busca falhou: {error}',
     noResults: 'Nenhum jogador encontrado.',

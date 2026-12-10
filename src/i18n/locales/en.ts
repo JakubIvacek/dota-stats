@@ -182,6 +182,7 @@ const en = {
     readMore: 'Read on Steam',
   },
   search: {
+    colLastMatch: 'Last match',
     resultsFor: 'Results for "{query}"',
     errorLoad: 'Search failed: {error}',
     noResults: 'No player found.',

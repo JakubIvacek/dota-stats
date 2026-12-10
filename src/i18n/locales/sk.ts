@@ -184,6 +184,7 @@ export default {
     readMore: 'Čítať na Steame',
   },
   search: {
+    colLastMatch: 'Posledný zápas',
     resultsFor: 'Výsledky pre „{query}"',
     errorLoad: 'Search zlyhal: {error}',
     noResults: 'Žiadny hráč sa nenašiel.',
