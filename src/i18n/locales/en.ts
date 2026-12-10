@@ -117,6 +117,7 @@ const en = {
   matchDetail: {
     errorLoad: 'Failed to load match: {error}',
     victory: 'Victory',
+    defeat: 'Defeat',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -135,6 +136,11 @@ const en = {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Scroll to see the full timeline →',
+  },
+  notFound: {
+    title: 'Page not found',
+    text: 'This page doesn\'t exist. Search for a player or go back to the start.',
+    home: 'Back to home',
   },
   player: {
     sectionsNav: 'Player sections',

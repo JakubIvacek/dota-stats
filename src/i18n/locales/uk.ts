@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Не вдалося завантажити матч: {error}',
     victory: 'Victory',
+    defeat: 'Поразка',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Прокрутіть, щоб побачити весь графік →',
+  },
+  notFound: {
+    title: 'Сторінку не знайдено',
+    text: 'Такої сторінки немає. Знайдіть гравця або поверніться на головну.',
+    home: 'На головну',
   },
   player: {
     sectionsNav: 'Розділи гравця',

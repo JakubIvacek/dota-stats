@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Maç yüklenemedi: {error}',
     victory: 'Victory',
+    defeat: 'Mağlubiyet',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Tüm zaman çizelgesini görmek için kaydırın →',
+  },
+  notFound: {
+    title: 'Sayfa bulunamadı',
+    text: 'Bu sayfa yok. Bir oyuncu ara veya ana sayfaya dön.',
+    home: 'Ana sayfaya dön',
   },
   player: {
     sectionsNav: 'Oyuncu bölümleri',

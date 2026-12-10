@@ -41,16 +41,18 @@ function flag(country?: string): string {
 <template>
   <div class="head">
     <h1>{{ t('leaderboard.title') }}</h1>
-    <nav class="tabs">
+    <div class="tabs" role="group" :aria-label="t('leaderboard.title')">
       <button
         v-for="d in LEADERBOARD_DIVISIONS"
         :key="d.id"
+        type="button"
+        :aria-pressed="division === d.id"
         :class="{ active: division === d.id }"
         @click="division = d.id"
       >
         {{ d.label }}
       </button>
-    </nav>
+    </div>
   </div>
 
   <section v-if="loading" class="card skeleton-stack">
@@ -64,31 +66,32 @@ function flag(country?: string): string {
     </p>
 
     <div class="card">
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" :aria-label="t('leaderboard.title')">
         <table class="data">
+          <caption class="sr-only">{{ t('leaderboard.title') }}</caption>
           <thead>
             <tr>
-              <th class="num">#</th>
-              <th>{{ t('leaderboard.colPlayer') }}</th>
-              <th>{{ t('leaderboard.colTeam') }}</th>
+              <th scope="col" class="num" aria-sort="ascending">#</th>
+              <th scope="col">{{ t('leaderboard.colPlayer') }}</th>
+              <th scope="col">{{ t('leaderboard.colTeam') }}</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="p in rows" :key="p.rank" class="lb-row">
               <td class="num rank">{{ p.rank }}</td>
-              <td>
+              <th scope="row">
                 <RouterLink class="player" :to="{ name: 'search', query: { q: p.name } }">
                   <span class="flag" :class="{ placeholder: !flag(p.country) }">{{
                     flag(p.country) || '🌐'
                   }}</span>{{ p.name }}
                 </RouterLink>
-              </td>
+              </th>
               <td class="muted">{{ p.team_tag ?? '—' }}</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <button v-if="shown < total" class="more" @click="shown += 200">
+      <button v-if="shown < total" type="button" class="more btn btn-ghost" @click="shown += 200">
         {{ t('leaderboard.showMore', { shown, total: total.toLocaleString(intlLocale) }) }}
       </button>
     </div>
@@ -130,9 +133,16 @@ function flag(country?: string): string {
   background: var(--surface-2);
 }
 
+.tabs button {
+  min-height: 44px;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+}
+
 .tabs button.active {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--river) !important;
 }
 
 .lb-row {

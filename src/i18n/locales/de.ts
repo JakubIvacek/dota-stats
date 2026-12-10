@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Match konnte nicht geladen werden: {error}',
     victory: 'Victory',
+    defeat: 'Niederlage',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Scrollen, um die ganze Zeitleiste zu sehen →',
+  },
+  notFound: {
+    title: 'Seite nicht gefunden',
+    text: 'Diese Seite existiert nicht. Suche einen Spieler oder geh zurück zum Start.',
+    home: 'Zur Startseite',
   },
   player: {
     sectionsNav: 'Spielerbereiche',

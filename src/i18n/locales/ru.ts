@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Не удалось загрузить матч: {error}',
     victory: 'Victory',
+    defeat: 'Поражение',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Прокрутите, чтобы увидеть весь график →',
+  },
+  notFound: {
+    title: 'Страница не найдена',
+    text: 'Такой страницы нет. Найдите игрока или вернитесь на главную.',
+    home: 'На главную',
   },
   player: {
     sectionsNav: 'Разделы игрока',

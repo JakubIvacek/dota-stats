@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Hindi na-load ang match: {error}',
     victory: 'Victory',
+    defeat: 'Talo',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← I-scroll para makita ang buong timeline →',
+  },
+  notFound: {
+    title: 'Hindi nahanap ang pahina',
+    text: 'Walang ganitong pahina. Maghanap ng player o bumalik sa simula.',
+    home: 'Bumalik sa home',
   },
   player: {
     sectionsNav: 'Mga seksyon ng player',

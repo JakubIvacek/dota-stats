@@ -119,6 +119,7 @@ export default {
   matchDetail: {
     errorLoad: 'Nepodarilo sa načítať match: {error}',
     victory: 'Victory',
+    defeat: 'Prehra',
     anonymous: 'Anonymous',
     goldXpAdvantage: 'Gold & XP advantage (Radiant +/−)',
     colPlayer: 'Player',
@@ -137,6 +138,11 @@ export default {
     objectiveTooltip: '{building} · {time}',
     itemPurchaseTooltip: '{item} · {time}',
     chartScrollHint: '← Posuň pre celú časovú os →',
+  },
+  notFound: {
+    title: 'Stránka neexistuje',
+    text: 'Táto stránka neexistuje. Vyhľadaj hráča alebo sa vráť na úvod.',
+    home: 'Späť na úvod',
   },
   player: {
     sectionsNav: 'Sekcie hráča',
