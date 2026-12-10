@@ -146,8 +146,8 @@ Other commands: `npm run build` (typecheck via `vue-tsc -b` + Vite build),
   `useAppLocale`, `useNavProgress`, `useSteamNews`
 - `src/api/opendota.ts` — all OpenDota API calls
 - `src/i18n/` — `vue-i18n` config and translations (`locales/*.ts`)
-- `src/styles/tokens.css` — design tokens (type scale, spacing, radius,
-  elevation)
+- `src/styles/tokens.css` — design tokens (colour palette, type scale,
+  spacing, radius)
 - `src/utils/` — formatting (`format.ts`), stats (`stats.ts`), theme
   (`theme.ts`), account ID/profile-link parsing (`accountId.ts`), Steam
   content helpers (`steamContent.ts`)
