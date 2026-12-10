@@ -90,6 +90,8 @@ const en = {
     winrateByMode: 'Winrate by mode (all time)',
   },
   matches: {
+    srWin: 'Win',
+    srLoss: 'Loss',
     filterHero: 'Hero',
     filterHeroAll: 'All',
     filterMode: 'Mode',
@@ -135,6 +137,9 @@ const en = {
     chartScrollHint: '← Scroll to see the full timeline →',
   },
   player: {
+    sectionsNav: 'Player sections',
+    tallyAria: 'All-time tally: {wins} wins, {losses} losses',
+    vsFifty: 'vs 50 %',
     errorLoad: 'Failed to load player: {error}',
     addFavorite: 'Add to favorites',
     removeFavorite: 'Remove from favorites',

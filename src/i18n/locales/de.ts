@@ -92,6 +92,8 @@ export default {
     winrateByMode: 'Winrate nach Modus (all time)',
   },
   matches: {
+    srWin: 'Sieg',
+    srLoss: 'Niederlage',
     filterHero: 'Hero',
     filterHeroAll: 'Alle',
     filterMode: 'Mode',
@@ -137,6 +139,9 @@ export default {
     chartScrollHint: '← Scrollen, um die ganze Zeitleiste zu sehen →',
   },
   player: {
+    sectionsNav: 'Spielerbereiche',
+    tallyAria: 'Gesamtbilanz: {wins} Siege, {losses} Niederlagen',
+    vsFifty: 'ggü. 50 %',
     errorLoad: 'Spieler konnte nicht geladen werden: {error}',
     addFavorite: 'Zu Favoriten hinzufügen',
     removeFavorite: 'Aus Favoriten entfernen',

@@ -92,6 +92,8 @@ export default {
     winrateByMode: 'Winrate ayon sa mode (all time)',
   },
   matches: {
+    srWin: 'Panalo',
+    srLoss: 'Talo',
     filterHero: 'Hero',
     filterHeroAll: 'Lahat',
     filterMode: 'Mode',
@@ -137,6 +139,9 @@ export default {
     chartScrollHint: '← I-scroll para makita ang buong timeline →',
   },
   player: {
+    sectionsNav: 'Mga seksyon ng player',
+    tallyAria: 'Kabuuang tala: {wins} panalo, {losses} talo',
+    vsFifty: 'vs 50 %',
     errorLoad: 'Hindi na-load ang player: {error}',
     addFavorite: 'Idagdag sa paborito',
     removeFavorite: 'Alisin sa paborito',

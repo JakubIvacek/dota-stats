@@ -6,6 +6,7 @@
 
 html {
   background: var(--page);
+  overflow-x: clip;
 }
 
 body {
